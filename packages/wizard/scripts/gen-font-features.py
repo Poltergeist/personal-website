@@ -4,27 +4,21 @@ Regenerate src/font-features.ts from the full font files in github.com/google/fo
 
 Run this after adding or removing a font in src/fonts.ts:
 
-    python3 -m venv .venv && .venv/bin/pip install fonttools
-    .venv/bin/python scripts/gen-font-features.py
+    pnpm --filter @site/wizard font-features
 
 Set GITHUB_TOKEN to avoid GitHub's anonymous rate limit (60 requests/hour).
 """
-import argparse, json, os, re, sys, tempfile, urllib.request
+import argparse, json, re, sys, tempfile
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from google_fonts import get, list_family  # noqa: E402
+
 HERE = Path(__file__).resolve().parent.parent
 TAGS = ["smcp", "c2sc", "onum", "lnum", "tnum", "pnum", "frac", "sups", "subs", "zero", "case", "liga", "dlig"]
 CODE_LIG = re.compile(r"^(hyphen|equal|less|greater|exclam|bar|slash|colon|ampersand|asterisk|numbersign)(_(hyphen|equal|less|greater|exclam|bar|slash|colon|ampersand|asterisk|numbersign))+(\.liga|\.calt|\.code)?$|\.liga$")
-
-
-def get(url: str) -> bytes:
-    headers = {"User-Agent": "font-features-generator"}
-    if token := os.environ.get("GITHUB_TOKEN"):
-        headers["Authorization"] = f"Bearer {token}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers)) as r:
-        return r.read()
 
 
 def catalogue() -> list[str]:
@@ -33,15 +27,7 @@ def catalogue() -> list[str]:
 
 
 def fetch_family(family: str, dest: Path) -> list[Path]:
-    slug = family.replace(" ", "").lower()
-    for lic in ("ofl", "apache", "ufl"):
-        try:
-            listing = json.loads(get(f"https://api.github.com/repos/google/fonts/contents/{lic}/{slug}"))
-            break
-        except Exception:
-            continue
-    else:
-        raise SystemExit(f"Not found in google/fonts: {family}")
+    listing = list_family(family)
     ttfs = [e for e in listing if e["name"].endswith(".ttf")]
     roman = [e for e in ttfs if "italic" not in e["name"].lower()]
     roman = [e for e in roman if "regular" in e["name"].lower() or "[" in e["name"]] or roman

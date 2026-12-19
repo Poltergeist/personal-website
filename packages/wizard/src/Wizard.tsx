@@ -755,9 +755,15 @@ export function WizardApp({ initial, saved: savedInitial, note }: { initial: Wiz
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ css: generateCss(state), json: generateJson(state) }),
       });
-      const data = (await res.json()) as { ok: boolean; files?: string[]; error?: string };
+      const data = (await res.json()) as { ok: boolean; files?: string[]; error?: string; fontsStale?: boolean };
       if (data.ok) setSaved({ state, at: Date.now() });
-      setSaveMsg(data.ok ? `Saved ${data.files?.join(", ")}` : `Error: ${data.error}`);
+      setSaveMsg(
+        !data.ok
+          ? `Error: ${data.error}`
+          : data.fontsStale
+            ? `Saved. Your fonts changed: run "pnpm fonts" in the repo root to self-host the new ones.`
+            : `Saved ${data.files?.join(", ")}`,
+      );
     } catch (e) {
       setSaveMsg(`Error: ${(e as Error).message}. Is the dev server running?`);
     }

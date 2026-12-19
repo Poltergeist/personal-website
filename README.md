@@ -14,6 +14,7 @@ pnpm monorepo for my personal site and blog.
 1. `pnpm wizard` opens the wizard with the current saved tokens.
 2. Adjust, then click **Save to project**. This writes `packages/tokens/tokens.css` and `tokens.json`.
 3. The site (`pnpm dev`) and Ladle (`pnpm ladle`) pick the change up live.
+4. If you changed fonts, run `pnpm fonts` to self-host them (needs `python3`; a virtualenv is created on first run).
 
 Never edit `packages/tokens/*` by hand: the wizard would overwrite it on the next save.
 
@@ -45,3 +46,4 @@ import { Callout, ThemeToggle } from "@site/ui";
 
 - `pnpm build`: type-check and build the site and the Ladle static build
 - `pnpm check`: type-check every package
+- `pnpm fonts`: download, subset and self-host the fonts chosen in the wizard

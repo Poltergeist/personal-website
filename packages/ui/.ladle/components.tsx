@@ -1,5 +1,6 @@
 import type { GlobalProvider } from "@ladle/react";
 import { useEffect } from "react";
+import "@site/tokens/fonts.css";
 import "./ladle.css";
 
 // Mirror Ladle's theme switch onto the same attribute the site uses.

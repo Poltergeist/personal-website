@@ -6,7 +6,9 @@
   "type": "module",
   "files": [
     "tokens.css",
-    "tokens.json"
+    "tokens.json",
+    "fonts.css",
+    "fonts"
   ],
   "exports": {
     "./tokens.css": {
@@ -14,6 +16,11 @@
       "default": "./tokens.css"
     },
     "./tokens.json": "./tokens.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./fonts.css": {
+      "style": "./fonts.css",
+      "default": "./fonts.css"
+    },
+    "./fonts/*": "./fonts/*"
   }
 }

@@ -16,6 +16,19 @@ const json = (res: ServerResponse, status: number, body: unknown) => {
   res.end(typeof body === "string" ? body : JSON.stringify(body));
 };
 
+/** True when the fonts chosen in tokens.json differ from the self-hosted ones (run `pnpm fonts`). */
+async function fontsStale(fonts: Record<string, string> | undefined): Promise<boolean> {
+  if (!fonts) return false;
+  try {
+    const manifest = JSON.parse(await fs.readFile(path.join(tokensDir, "fonts", "manifest.json"), "utf8"));
+    const wanted = new Set(Object.values(fonts));
+    const built = new Set<string>(manifest.families);
+    return wanted.size !== built.size || [...wanted].some((f) => !built.has(f));
+  } catch {
+    return true;
+  }
+}
+
 export default function tokenWizard(): Plugin {
   return {
     name: "token-wizard",
@@ -39,7 +52,11 @@ export default function tokenWizard(): Plugin {
           JSON.parse(data); // validate before writing
           await fs.writeFile(path.join(tokensDir, "tokens.css"), css);
           await fs.writeFile(path.join(tokensDir, "tokens.json"), data);
-          json(res, 200, { ok: true, files: ["packages/tokens/tokens.css", "packages/tokens/tokens.json"] });
+          json(res, 200, {
+            ok: true,
+            files: ["packages/tokens/tokens.css", "packages/tokens/tokens.json"],
+            fontsStale: await fontsStale(JSON.parse(data).decisions?.fonts),
+          });
         } catch (err) {
           json(res, 400, { ok: false, error: err instanceof Error ? err.message : String(err) });
         }

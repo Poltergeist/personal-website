@@ -7,3 +7,5 @@ dist/
 build/
 .ladle/cache/
 .venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,87 @@
+{
+  "generated": "2026-12-19T19:22:43.710460+00:00",
+  "families": [
+    "DM Serif Display",
+    "Literata",
+    "Instrument Sans",
+    "Fira Code"
+  ],
+  "roles": {
+    "heading": "DM Serif Display",
+    "body": "Literata",
+    "ui": "Instrument Sans",
+    "mono": "Fira Code"
+  },
+  "files": [
+    {
+      "file": "dm-serif-display-400-italic-latin.woff2",
+      "family": "DM Serif Display",
+      "bytes": 17996
+    },
+    {
+      "file": "dm-serif-display-400-italic-latin-ext.woff2",
+      "family": "DM Serif Display",
+      "bytes": 7076
+    },
+    {
+      "file": "dm-serif-display-400-normal-latin.woff2",
+      "family": "DM Serif Display",
+      "bytes": 18272
+    },
+    {
+      "file": "dm-serif-display-400-normal-latin-ext.woff2",
+      "family": "DM Serif Display",
+      "bytes": 6604
+    },
+    {
+      "file": "literata-200-900-italic-latin.woff2",
+      "family": "Literata",
+      "bytes": 159628
+    },
+    {
+      "file": "literata-200-900-italic-latin-ext.woff2",
+      "family": "Literata",
+      "bytes": 130040
+    },
+    {
+      "file": "literata-200-900-normal-latin.woff2",
+      "family": "Literata",
+      "bytes": 160736
+    },
+    {
+      "file": "literata-200-900-normal-latin-ext.woff2",
+      "family": "Literata",
+      "bytes": 130296
+    },
+    {
+      "file": "instrument-sans-400-700-italic-latin.woff2",
+      "family": "Instrument Sans",
+      "bytes": 83064
+    },
+    {
+      "file": "instrument-sans-400-700-italic-latin-ext.woff2",
+      "family": "Instrument Sans",
+      "bytes": 23952
+    },
+    {
+      "file": "instrument-sans-400-700-normal-latin.woff2",
+      "family": "Instrument Sans",
+      "bytes": 77844
+    },
+    {
+      "file": "instrument-sans-400-700-normal-latin-ext.woff2",
+      "family": "Instrument Sans",
+      "bytes": 22292
+    },
+    {
+      "file": "fira-code-300-700-normal-latin.woff2",
+      "family": "Fira Code",
+      "bytes": 39868
+    },
+    {
+      "file": "fira-code-300-700-normal-latin-ext.woff2",
+      "family": "Fira Code",
+      "bytes": 12456
+    }
+  ]
+}
