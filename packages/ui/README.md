@@ -84,3 +84,5 @@ import { Callout, ThemeToggle } from "@site/ui";
 ```
 
 The consuming stylesheet must scan this package for class names: `@source "<path>/packages/ui/src";`.
+
+Components can be placed inside an article (`prose-article`): article styles only apply to elements without a class (plain Markdown output), so components keep their own look. When a component renders a link, heading, list, quote, image, inline `code` or `<mark>` itself, give it a class. Content passed in as `children` (for example a link inside a `Callout`) has no class and correctly gets the article styling.

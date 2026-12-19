@@ -568,37 +568,43 @@ ${darkNested}
   }
 }
 
-/* Long-form article flow. Use <article class="prose-article"> around Markdown content. */
+/*
+ * Long-form article flow. Use <article class="prose-article"> around Markdown content.
+ * Element styles only apply to elements WITHOUT a class (what Markdown produces), so
+ * components placed inside an article (buttons, cards…) keep their own look.
+ */
 @utility prose-article {
   max-width: var(--container-measure);
 
+  /* Spacing between blocks is based on the body size, not each element's own size. */
   & > * + * {
-    margin-top: ${s.type.flow}em;
+    margin-top: calc(${s.type.flow} * var(--text-base));
   }
-  & h1 { font-size: var(--text-4xl); }
-  & h2 { font-size: var(--text-2xl); margin-top: 2em; }
-  & h3 { font-size: var(--text-xl); margin-top: 1.6em; }
-  & h2 + *, & h3 + * { margin-top: 0.6em; }
-  & a {
+  & h1:not([class]) { font-size: var(--text-4xl); }
+  & h2:not([class]) { font-size: var(--text-2xl); margin-top: 2em; }
+  & h3:not([class]) { font-size: var(--text-xl); margin-top: 1.6em; }
+  & h2:not([class]) + *, & h3:not([class]) + * { margin-top: 0.6em; }
+  & a:not([class]) {
     color: var(--primary);
     text-decoration-line: underline;
     text-decoration-thickness: 0.06em;
     text-underline-offset: 0.18em;
     transition: text-decoration-thickness var(--default-transition-duration) var(--ease-standard);
   }
-  & a:hover { text-decoration-thickness: 0.14em; }
-  & blockquote {
+  & a:not([class]):hover { text-decoration-thickness: 0.14em; }
+  & blockquote:not([class]) {
     border-left: ${Math.max(2, s.shape.border * 2)}px solid var(--primary);
     padding-left: 1.25em;
     font-style: italic;
     color: var(--muted);
   }
-  & :not(pre) > code {
+  & :not(pre) > code:not([class]) {
     background: var(--surface);
     border: ${s.shape.border}px solid var(--line);
     border-radius: var(--radius-xs);
     padding: 0.1em 0.3em;
   }
+  /* Code blocks keep these styles even with a class: Shiki adds class="astro-code". */
   & pre {
     background: var(--surface);
     border: ${s.shape.border}px solid var(--line);
@@ -607,13 +613,13 @@ ${darkNested}
     overflow-x: auto;
     line-height: 1.55;
   }
-  & ul { list-style: disc; padding-left: 1.25em; }
-  & ol { list-style: decimal; padding-left: 1.25em; }
-  & li + li { margin-top: 0.35em; }
-  & hr { border: 0; border-top: ${s.shape.border}px solid var(--line); margin-block: 2.5em; }
-  & figcaption { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--muted); margin-top: 0.5em; }
-  & img { border-radius: var(--radius-md); }
-  & mark {
+  & ul:not([class]) { list-style: disc; padding-left: 1.25em; }
+  & ol:not([class]) { list-style: decimal; padding-left: 1.25em; }
+  & li:not([class]) + li:not([class]) { margin-top: 0.35em; }
+  & hr:not([class]) { border: 0; border-top: ${s.shape.border}px solid var(--line); margin-block: 2.5em; }
+  & figcaption:not([class]) { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--muted); margin-top: 0.5em; }
+  & img:not([class]) { border-radius: var(--radius-md); }
+  & mark:not([class]) {
     background: var(--highlight);
     color: var(--ink);
     padding: 0 0.15em;
