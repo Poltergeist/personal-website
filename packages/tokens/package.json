@@ -1,0 +1,19 @@
+{
+  "name": "@site/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Design tokens (Tailwind v4 @theme). Written by @site/wizard, consumed by @site/web and @site/ui.",
+  "type": "module",
+  "files": [
+    "tokens.css",
+    "tokens.json"
+  ],
+  "exports": {
+    "./tokens.css": {
+      "style": "./tokens.css",
+      "default": "./tokens.css"
+    },
+    "./tokens.json": "./tokens.json",
+    "./package.json": "./package.json"
+  }
+}

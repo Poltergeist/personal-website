@@ -1,0 +1,37 @@
+---
+import { ArticleCard, Button, Callout, Tag, ThemeToggle } from "@site/ui";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Home">
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 font-ui text-sm">
+      <span class="font-heading text-lg">Field notes</span>
+      <ThemeToggle client:load />
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-5 py-16">
+    <article class="prose-article mx-auto">
+      <Tag>Token check</Tag>
+      <h1>Hello, tokens</h1>
+      <p>
+        This page uses <code>@site/tokens</code> and components from <code>@site/ui</code>. Run
+        <code>pnpm wizard</code> to change the tokens and <code>pnpm ladle</code> to work on components.
+      </p>
+      <Callout tone="success">Components render to static HTML unless they get a <code>client:*</code> directive.</Callout>
+      <blockquote>Static by default, interactive on purpose.</blockquote>
+      <pre><code>const greeting = "hi";</code></pre>
+      <div class="flex gap-3">
+        <Button href="#">Subscribe via RSS</Button>
+        <Button variant="secondary" href="#">All articles</Button>
+      </div>
+    </article>
+
+    <div class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ArticleCard href="#" tag="Design" title="Choosing a type scale" description="Modular ratios and fluid sizes." meta="Dec 19, 2026 · 6 min" />
+      <ArticleCard href="#" tag="Tooling" title="Content collections" description="Typed frontmatter in practice." meta="Dec 12, 2026 · 4 min" />
+      <ArticleCard href="#" tag="Notes" title="Dark mode, no flash" description="An inline script and color-scheme." meta="Dec 5, 2026 · 3 min" />
+    </div>
+  </main>
+</BaseLayout>

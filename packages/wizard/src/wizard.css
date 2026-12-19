@@ -1,0 +1,2 @@
+/* Isolated from the site's tokens: plain Tailwind defaults, scanning only the wizard. */
+@import "tailwindcss" source("./");

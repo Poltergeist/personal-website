@@ -1,0 +1,33 @@
+{
+  "name": "@site/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React components for the site, styled with @site/tokens. Workbench: Ladle.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "ladle": "ladle serve --port 61000",
+    "build": "ladle build",
+    "check": "tsc -p ."
+  },
+  "dependencies": {
+    "@site/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@ladle/react": "^5.1.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
