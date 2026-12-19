@@ -1,7 +1,7 @@
 import type { Story, StoryDefault } from "@ladle/react";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 
-export default { title: "Components / ThemeToggle" } satisfies StoryDefault;
+export default { title: "Atoms / ThemeToggle" } satisfies StoryDefault;
 
 export const Default: Story = () => (
   <div className="space-y-3">

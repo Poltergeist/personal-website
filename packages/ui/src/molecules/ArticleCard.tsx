@@ -1,5 +1,5 @@
 import { cx } from "../cx.ts";
-import { Tag } from "./Tag.tsx";
+import { Tag } from "../atoms/Tag.tsx";
 
 export interface ArticleCardProps {
   title: string;
@@ -8,18 +8,16 @@ export interface ArticleCardProps {
   tag?: string;
   /** e.g. "Dec 19, 2026 · 7 min read" */
   meta?: string;
-  className?: string;
 }
 
 /** Teaser for an article in lists and "keep reading" sections. */
-export function ArticleCard({ title, href, description, tag, meta, className }: ArticleCardProps) {
+export function ArticleCard({ title, href, description, tag, meta }: ArticleCardProps) {
   return (
     <a
       href={href}
       className={cx(
         "group block rounded-lg border border-line bg-paper p-5 text-ink no-underline shadow-sm",
         "transition hover:-translate-y-0.5 hover:shadow-lg",
-        className,
       )}
     >
       {tag && <Tag>{tag}</Tag>}

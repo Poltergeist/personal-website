@@ -1,7 +1,7 @@
 import type { Story, StoryDefault } from "@ladle/react";
 import { Button, type ButtonProps } from "./Button.tsx";
 
-export default { title: "Components / Button" } satisfies StoryDefault;
+export default { title: "Atoms / Button" } satisfies StoryDefault;
 
 export const Variants: Story = () => (
   <div className="flex flex-wrap items-center gap-3">

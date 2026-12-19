@@ -18,6 +18,11 @@ pnpm monorepo for my personal site and blog.
 
 Never edit `packages/tokens/*` by hand: the wizard would overwrite it on the next save.
 
+## Building UI
+
+Design rules live in `DESIGN.md`; component rules in `packages/ui/README.md`
+(atomic design, component first, rigid over flexible, composition over configuration).
+
 ## Extending the wizard
 
 - Token model and CSS output: `packages/wizard/src/tokens.ts`

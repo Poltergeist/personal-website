@@ -1,0 +1,86 @@
+# @site/ui
+
+The site's React component library, styled only with `@site/tokens`. Work on it in Ladle:
+
+```sh
+pnpm ladle        # from the repo root
+```
+
+## Atomic design
+
+Components are organised by [atomic design](https://atomicdesign.bradfrost.com/chapter-2/) level. The folder says the level:
+
+| Level | Folder | What it is | Examples here |
+|---|---|---|---|
+| Atom | `src/atoms/` | One element with its own look. Cannot be split further usefully. | `Button`, `Tag`, `ThemeToggle` |
+| Molecule | `src/molecules/` | A few atoms plus content, doing one job together. | `Callout`, `ArticleCard` |
+| Organism | `src/organisms/` | A distinct section of a page, built from molecules and atoms. | planned: `ArticleHeader`, `ContentsList`, `CodeBlock`, `Sidenote` |
+| Template / page | `apps/web` | Astro layouts and pages. They **only compose** components and handle page layout. | `BaseLayout.astro`, `index.astro` |
+
+Rules for the levels:
+
+- A component may only import from its own level or lower (an atom never imports a molecule).
+- Atoms and molecules never know where they are used: no page-specific names, no data fetching.
+- Templates and pages live in `apps/web`, not here.
+
+## Build the component first, then use it
+
+1. **Build it in `@site/ui`** at the right level, with a `*.stories.tsx` file next to it.
+2. **Check it in Ladle** in light and dark mode and at 375px width.
+3. **Export it** from `src/index.ts`.
+4. **Use it** in `apps/web`.
+
+Pages do not contain one-off markup with its own look. The rule of thumb is: **anything that appears twice, or has its own look, becomes a component.** Page layout (a grid wrapper, spacing between sections) stays in the Astro page; that is the template's job.
+
+## Rigid over flexible
+
+A component has one look, chosen by the design, not by the caller. That keeps the number of possible states small and the design consistent.
+
+- **Few props, closed sets:** `variant: "primary" | "secondary" | "ghost"`, not free strings or numbers.
+- **No style overrides:** no `className` or `style` props. Behaviour attributes (`onClick`, `disabled`, `aria-*`, `href`, `target`) may pass through.
+- **No positioning inside components:** components have no outer margin. The parent places them.
+- **A new look is a design decision:** add a variant deliberately (and update `DESIGN.md` if needed), never a one-off override.
+
+## Composition over configuration
+
+Build variations by nesting components and passing `children`, not by adding configuration props.
+
+```tsx
+// Configuration (avoid): every new need adds a prop and a branch inside the component
+<Card title="Choosing a type scale" showTag tagText="Design" showMeta metaPosition="bottom" icon="book" />
+
+// Composition (prefer): small parts, arranged by the caller
+<ArticleCard href="/posts/type-scale" title="Choosing a type scale" tag="Design" meta="Dec 19, 2026 · 6 min" />
+
+<Callout tone="warning">
+  <p>Large islands still cost JavaScript.</p>
+  <Button href="/posts/islands" variant="secondary">Read about islands</Button>
+</Callout>
+```
+
+Warning signs that a component needs splitting instead of another prop:
+
+- boolean flags like `showX`, `hideY`, `compact`, `withBorder`
+- props that only switch layout (`layout="horizontal"`, `align="right"`)
+- render-config objects (`columns={[...]}`, `actions={{...}}`)
+- more than about five props
+
+When you see one, split the component into smaller parts and compose them.
+
+## Styling
+
+- Tailwind utilities built from the tokens only: `bg-paper`, `text-ink`, `text-muted`, `border-line`, `bg-primary`, `text-info`, `font-heading`, `text-lg`, `rounded-md`, and so on.
+- No arbitrary values (`text-[17px]`, `bg-[#fff]`). If a value is missing, it belongs in the token wizard.
+- Variants are full class strings in a map (see `Callout.tsx`), so Tailwind can find them.
+
+## Using the library
+
+```astro
+---
+import { Callout, ThemeToggle } from "@site/ui";
+---
+<Callout tone="warning"><p>Static HTML, no JavaScript.</p></Callout>
+<ThemeToggle client:load />   <!-- only interactive components need a client:* directive -->
+```
+
+The consuming stylesheet must scan this package for class names: `@source "<path>/packages/ui/src";`.

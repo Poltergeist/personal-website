@@ -1,7 +1,7 @@
 import type { Story, StoryDefault } from "@ladle/react";
 import { ArticleCard } from "./ArticleCard.tsx";
 
-export default { title: "Components / ArticleCard" } satisfies StoryDefault;
+export default { title: "Molecules / ArticleCard" } satisfies StoryDefault;
 
 const posts = [
   { tag: "Design", title: "Choosing a type scale", description: "Modular ratios, fluid sizes, and when to break the rules." },

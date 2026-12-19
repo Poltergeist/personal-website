@@ -1,7 +1,7 @@
 import type { Story, StoryDefault } from "@ladle/react";
 import { Callout, type CalloutTone } from "./Callout.tsx";
 
-export default { title: "Components / Callout" } satisfies StoryDefault;
+export default { title: "Molecules / Callout" } satisfies StoryDefault;
 
 export const AllTones: Story = () => (
   <div className="max-w-measure space-y-4">

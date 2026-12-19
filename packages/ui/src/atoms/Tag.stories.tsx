@@ -1,7 +1,7 @@
 import type { Story, StoryDefault } from "@ladle/react";
 import { Tag } from "./Tag.tsx";
 
-export default { title: "Components / Tag" } satisfies StoryDefault;
+export default { title: "Atoms / Tag" } satisfies StoryDefault;
 
 export const Tags: Story = () => (
   <div className="flex gap-2">

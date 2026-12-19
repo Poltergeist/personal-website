@@ -18,7 +18,7 @@ function apply(choice: ThemeChoice) {
  * Interactive island: render with `client:load` in Astro.
  * Pair with the inline script in the site's layout to avoid a flash on load.
  */
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle() {
   const [choice, setChoice] = useState<ThemeChoice>("system");
 
   useEffect(() => {
@@ -42,7 +42,6 @@ export function ThemeToggle({ className }: { className?: string }) {
       className={cx(
         "inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 font-ui text-xs text-muted",
         "transition hover:text-ink",
-        className,
       )}
     >
       <span aria-hidden>{ICON[choice]}</span>
