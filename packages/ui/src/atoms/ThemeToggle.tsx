@@ -5,7 +5,6 @@ export type ThemeChoice = "system" | "light" | "dark";
 const KEY = "theme";
 const ORDER: ThemeChoice[] = ["system", "light", "dark"];
 const LABEL: Record<ThemeChoice, string> = { system: "Auto", light: "Light", dark: "Dark" };
-const ICON: Record<ThemeChoice, string> = { system: "◐", light: "☀︎", dark: "☾" };
 
 function apply(choice: ThemeChoice) {
   const root = document.documentElement;
@@ -40,11 +39,10 @@ export function ThemeToggle() {
       onClick={next}
       title={`Theme: ${LABEL[choice]} (click to change)`}
       className={cx(
-        "inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 font-ui text-xs text-muted",
+        "inline-flex items-center rounded-md border border-line px-2.5 py-1 font-ui text-xs text-muted",
         "transition hover:text-ink",
       )}
     >
-      <span aria-hidden>{ICON[choice]}</span>
       {LABEL[choice]}
     </button>
   );

@@ -74,7 +74,7 @@ Colour is used sparingly, like ink on paper. Most of the page is neutral.
 
 ## Components
 
-Existing in `@site/ui`: Button, Tag, ThemeToggle (atoms); Callout, ArticleCard (molecules).
+Existing in `@site/ui`: Button, DateTime, NavLink, SmallCaps, Tag, ThemeToggle (atoms); Callout, ContentsEntry (molecules); ArticleHeader, ContentsList, SiteHeader, SiteFooter (organisms).
 
 How components are built (atomic design, component first, rigid over flexible, composition over configuration): see `packages/ui/README.md`.
 

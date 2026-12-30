@@ -12,9 +12,9 @@ Components are organised by [atomic design](https://atomicdesign.bradfrost.com/c
 
 | Level | Folder | What it is | Examples here |
 |---|---|---|---|
-| Atom | `src/atoms/` | One element with its own look. Cannot be split further usefully. | `Button`, `Tag`, `ThemeToggle` |
-| Molecule | `src/molecules/` | A few atoms plus content, doing one job together. | `Callout`, `ArticleCard` |
-| Organism | `src/organisms/` | A distinct section of a page, built from molecules and atoms. | planned: `ArticleHeader`, `ContentsList`, `CodeBlock`, `Sidenote` |
+| Atom | `src/atoms/` | One element with its own look. Cannot be split further usefully. | `Button`, `SmallCaps`, `DateTime`, `NavLink` |
+| Molecule | `src/molecules/` | A few atoms plus content, doing one job together. | `Callout`, `ContentsEntry` |
+| Organism | `src/organisms/` | A distinct section of a page, built from molecules and atoms. | `ArticleHeader`, `ContentsList`, `SiteHeader`; planned: `CodeBlock`, `Sidenote` |
 | Template / page | `apps/web` | Astro layouts and pages. They **only compose** components and handle page layout. | `BaseLayout.astro`, `index.astro` |
 
 Rules for the levels:
@@ -50,7 +50,11 @@ Build variations by nesting components and passing `children`, not by adding con
 <Card title="Choosing a type scale" showTag tagText="Design" showMeta metaPosition="bottom" icon="book" />
 
 // Composition (prefer): small parts, arranged by the caller
-<ArticleCard href="/posts/type-scale" title="Choosing a type scale" tag="Design" meta="Dec 19, 2026 · 6 min" />
+<ContentsList>
+  <ContentsYear year={2026}>
+    <ContentsEntry href="/articles/type-scale/" title="Choosing a type scale" date={date} topic="Design" readingTime={6} />
+  </ContentsYear>
+</ContentsList>
 
 <Callout tone="warning">
   <p>Large islands still cost JavaScript.</p>
