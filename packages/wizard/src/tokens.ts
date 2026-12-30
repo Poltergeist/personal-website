@@ -644,6 +644,16 @@ ${darkNested}
   }
 ${TONES.map((t) => `  & .callout[data-tone="${t}"] { --tone: var(--${t}); --tone-soft: var(--${t}-soft); }`).join("\n")}
 }
+
+/*
+ * Real small caps with old-style figures, for kickers, datelines and abbreviations.
+ * Pair with font-body (${s.fonts.body}): other faces may only fake small caps.
+ */
+@utility small-caps {
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.06em;
+}
 `;
 }
 
