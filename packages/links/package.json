@@ -1,0 +1,16 @@
+{
+  "name": "@site/links",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Short links for go.sp3c1.com: slug → address. Deployed by @site/shortlinks.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
