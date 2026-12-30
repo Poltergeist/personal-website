@@ -23,6 +23,7 @@ export { ArticleHeader, type ArticleHeaderProps } from "./organisms/ArticleHeade
 export { ContentsList, ContentsYear, type ContentsListProps, type ContentsYearProps } from "./organisms/ContentsList.tsx";
 export { DeckHeader, type DeckHeaderProps } from "./organisms/DeckHeader.tsx";
 export { DeckSection, type DeckSectionProps } from "./organisms/DeckSection.tsx";
+export { PageNav, PageNavGroup, PageNavLink, type PageNavGroupProps, type PageNavLinkProps, type PageNavProps } from "./organisms/PageNav.tsx";
 export { SeriesNav, SeriesPart, type SeriesNavProps, type SeriesPartProps } from "./organisms/SeriesNav.tsx";
 export { SiteFooter, type SiteFooterProps } from "./organisms/SiteFooter.tsx";
 export { SiteHeader, type SiteHeaderProps } from "./organisms/SiteHeader.tsx";

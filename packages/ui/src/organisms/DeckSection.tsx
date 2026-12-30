@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { SmallCaps } from "../atoms/SmallCaps.tsx";
 
 export interface DeckSectionProps {
+  /** Anchor for jump links: "monster". */
+  id: string;
   title: string;
   /** Cards in this section, copies included. */
   count: number;
@@ -10,9 +12,9 @@ export interface DeckSectionProps {
 }
 
 /** One part of a decklist, such as the monsters or the Extra Deck. */
-export function DeckSection({ title, count, children }: DeckSectionProps) {
+export function DeckSection({ id, title, count, children }: DeckSectionProps) {
   return (
-    <section aria-label={title}>
+    <section id={id} aria-label={title}>
       <h2 className="flex justify-between border-b border-line pb-1">
         <SmallCaps>{title}</SmallCaps>
         <SmallCaps>{count}</SmallCaps>

@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import type { InferGetStaticPropsType } from "astro";
-import { Callout, CardDetails, DeckEntry, DeckHeader, DeckSection } from "@site/ui";
+import { Callout, CardDetails, DeckEntry, DeckHeader, DeckSection, PageNav, PageNavGroup, PageNavLink } from "@site/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { countCards, getDecks, readDeck } from "../../lib/decks";
 import { mdxComponents } from "../../mdx/components";
@@ -13,16 +13,20 @@ export async function getStaticPaths() {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { deck } = Astro.props;
 const { title, dek, date, draft } = deck.data;
-const { Content } = await render(deck);
+const { Content, headings } = await render(deck);
 const { main, extra, side } = readDeck(deck);
 
 const sections = [
-  { title: "Monster", lines: main.filter((c) => c.group === "monster") },
-  { title: "Zauber", lines: main.filter((c) => c.group === "spell") },
-  { title: "Fallen", lines: main.filter((c) => c.group === "trap") },
-  { title: "Extra Deck", lines: extra },
-  { title: "Side Deck", lines: side },
+  { id: "monster", title: "Monster", lines: main.filter((c) => c.group === "monster") },
+  { id: "zauber", title: "Zauber", lines: main.filter((c) => c.group === "spell") },
+  { id: "fallen", title: "Fallen", lines: main.filter((c) => c.group === "trap") },
+  { id: "extra-deck", title: "Extra Deck", lines: extra },
+  { id: "side-deck", title: "Side Deck", lines: side },
 ].filter((s) => s.lines.length > 0);
+
+// The notes below the frontmatter come after the list; their ## headings get jump links at the top.
+const hasNotes = Boolean(deck.body?.trim());
+const noteSections = headings.filter((h) => h.depth === 2);
 
 const sizes = [
   `Main Deck ${countCards(main)}`,
@@ -44,16 +48,27 @@ const sizes = [
       )
     }
     {
-      deck.body?.trim() && (
-        <div class="prose-article mt-10">
-          <Content components={mdxComponents} />
+      noteSections.length > 0 && (
+        <div class="mt-6">
+          <PageNav label="Auf dieser Seite">
+            <PageNavGroup title="Deckliste">
+              {sections.map((section) => (
+                <PageNavLink href={`#${section.id}`}>{section.title}</PageNavLink>
+              ))}
+            </PageNavGroup>
+            <PageNavGroup title="Anleitung">
+              {noteSections.map((h) => (
+                <PageNavLink href={`#${h.slug}`}>{h.text}</PageNavLink>
+              ))}
+            </PageNavGroup>
+          </PageNav>
         </div>
       )
     }
     <div class="mt-10 flex flex-col gap-10">
       {
         sections.map((section) => (
-          <DeckSection title={section.title} count={countCards(section.lines)}>
+          <DeckSection id={section.id} title={section.title} count={countCards(section.lines)}>
             {section.lines.map((card) => (
               <DeckEntry count={card.count} name={card.name} label={card.label} thumbnail={card.image.src}>
                 <CardDetails name={card.name} image={card.image.src} facts={card.facts}>
@@ -65,5 +80,12 @@ const sizes = [
         ))
       }
     </div>
+    {
+      hasNotes && (
+        <div class="prose-article mt-16">
+          <Content components={mdxComponents} />
+        </div>
+      )
+    }
   </article>
 </BaseLayout>
