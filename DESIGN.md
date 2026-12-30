@@ -74,7 +74,7 @@ Colour is used sparingly, like ink on paper. Most of the page is neutral.
 
 ## Components
 
-Existing in `@site/ui`: Button, DateTime, NavLink, PullQuote, Sidenote, SmallCaps, Tag, ThemeToggle (atoms); Callout, CodeBlock, ContentsEntry, CardDetails, DeckEntry, Figure (molecules); ArticleHeader, ContentsList, DeckHeader, DeckSection, SeriesNav, SiteHeader, SiteFooter (organisms). Drop cap, section breaks and tables are article styles in the tokens, because Markdown produces them.
+Existing in `@site/ui`: Button, DateTime, NavLink, PullQuote, Sidenote, SmallCaps, Tag, ThemeToggle (atoms); Callout, CodeBlock, ContentsEntry, CardDetails, DeckEntry, Figure (molecules); ArticleHeader, ContentsList, DeckHeader, DeckSection, PageNav, SeriesNav, SiteHeader, SiteFooter (organisms). Drop cap, section breaks and tables are article styles in the tokens, because Markdown produces them.
 
 How components are built (atomic design, component first, rigid over flexible, composition over configuration): see `packages/ui/README.md`.
 
@@ -93,7 +93,7 @@ How components are built (atomic design, component first, rigid over flexible, c
   - line numbers in the gutter (muted, not selectable)
   - highlighted lines, plus added/removed lines for diffs, using the palette's soft tints: blue for highlighted, green for added, red for removed
   - colours come from the `--astro-code-*` tokens
-- **Decklists** follow the same line: copies, a small card picture, German card name, dotted leader to the kind; a line opens to show the card larger beside its text. Card pictures need no caption (the name is next to them).
+- **Decklists** follow the same line: copies, a small card picture, German card name, dotted leader to the kind; a line opens to show the card larger beside its text. Card pictures need no caption (the name is next to them). When a deck has notes, the list comes first and the notes follow; below the header, a page nav (small-caps group titles, wrapping accent links) jumps to the list's sections and the notes' headings.
 - **Article lists are typographic** (title, date, topic, as on the contents page), never a row of cards.
 
 ## Imagery

@@ -15,7 +15,7 @@ export const Default: Story = () => (
       Main Deck 40 · Extra Deck 15
     </DeckHeader>
     <div className="mt-10 flex flex-col gap-10">
-      <DeckSection title="Monster" count={4}>
+      <DeckSection id="monster" title="Monster" count={4}>
         <DeckEntry count={3} name="Blauäugiger w. Drache" label="Normal" thumbnail={CARD}>
           <CardDetails name="Blauäugiger w. Drache" image={CARD} facts="Drache/Normal · LICHT · Stufe 8 · ATK 3000 · DEF 2500">
             Dieser legendäre Drache ist eine mächtige Zerstörungsmaschine.
@@ -27,7 +27,7 @@ export const Default: Story = () => (
           </CardDetails>
         </DeckEntry>
       </DeckSection>
-      <DeckSection title="Zauber" count={1}>
+      <DeckSection id="zauber" title="Zauber" count={1}>
         <DeckEntry count={1} name="Vom Grab gerufen" label="Schnell" thumbnail={CARD}>
           <CardDetails name="Vom Grab gerufen" image={CARD} facts="Schnellzauber">
             Wähle 1 Monster im Friedhof deines Gegners; verbanne es.

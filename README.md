@@ -28,7 +28,8 @@ are missing from the sitemap and carry `noindex`. Unlisted is not private: this 
 found here. Do not add `/yugioh/` to a `robots.txt`: it would advertise the address and hide the `noindex` from crawlers.
 
 1. Create the file with `title`, `dek`, `date` and `draft: true`, and paste the deck builder's YDK export, indented, under `ydk: |`.
-   Notes about the deck go below the frontmatter (optional).
+   Notes about the deck go below the frontmatter (optional). The page shows them after the list; each `##` heading gets
+   a jump link at the top, next to links to the list's sections.
 2. Run `pnpm cards`. It writes the official German names and texts to `apps/web/src/data/cards.json` and the card
    images (English only) to `apps/web/src/assets/yugioh/`. Commit both. It stops
    with a list if a passcode is unknown or a card has no German version. Sources: YGOPRODeck and YGOResources.
