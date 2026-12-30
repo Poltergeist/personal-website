@@ -4,5 +4,5 @@
  * This repository is public, so every entry here is public too.
  */
 export const links: Record<string, string> = {
-  // "example": "https://example.com/",
+  yube: "https://www.sp3c1.com/yugioh/blue-eyes/",
 };
