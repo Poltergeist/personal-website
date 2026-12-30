@@ -4,16 +4,24 @@
 export { Button, type ButtonProps } from "./atoms/Button.tsx";
 export { DateTime, type DateTimeProps } from "./atoms/DateTime.tsx";
 export { NavLink, type NavLinkProps } from "./atoms/NavLink.tsx";
+export { PullQuote, type PullQuoteProps } from "./atoms/PullQuote.tsx";
+export { Sidenote, type SidenoteProps } from "./atoms/Sidenote.tsx";
 export { SmallCaps, type SmallCapsProps } from "./atoms/SmallCaps.tsx";
 export { Tag, type TagProps } from "./atoms/Tag.tsx";
 export { ThemeToggle, type ThemeChoice } from "./atoms/ThemeToggle.tsx";
 
 // Molecules: atoms combined with content
 export { Callout, type CalloutProps, type CalloutTone } from "./molecules/Callout.tsx";
+export { CodeBlock, type CodeBlockProps } from "./molecules/CodeBlock.tsx";
 export { ContentsEntry, type ContentsEntryProps } from "./molecules/ContentsEntry.tsx";
+export { Figure, type FigureProps } from "./molecules/Figure.tsx";
 
 // Organisms: page sections
 export { ArticleHeader, type ArticleHeaderProps } from "./organisms/ArticleHeader.tsx";
 export { ContentsList, ContentsYear, type ContentsListProps, type ContentsYearProps } from "./organisms/ContentsList.tsx";
+export { SeriesNav, SeriesPart, type SeriesNavProps, type SeriesPartProps } from "./organisms/SeriesNav.tsx";
 export { SiteFooter, type SiteFooterProps } from "./organisms/SiteFooter.tsx";
 export { SiteHeader, type SiteHeaderProps } from "./organisms/SiteHeader.tsx";
+
+// Browser behaviour for static components
+export { setupCopyButtons } from "./setupCopyButtons.ts";

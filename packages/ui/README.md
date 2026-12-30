@@ -13,8 +13,8 @@ Components are organised by [atomic design](https://atomicdesign.bradfrost.com/c
 | Level | Folder | What it is | Examples here |
 |---|---|---|---|
 | Atom | `src/atoms/` | One element with its own look. Cannot be split further usefully. | `Button`, `SmallCaps`, `DateTime`, `NavLink` |
-| Molecule | `src/molecules/` | A few atoms plus content, doing one job together. | `Callout`, `ContentsEntry` |
-| Organism | `src/organisms/` | A distinct section of a page, built from molecules and atoms. | `ArticleHeader`, `ContentsList`, `SiteHeader`; planned: `CodeBlock`, `Sidenote` |
+| Molecule | `src/molecules/` | A few atoms plus content, doing one job together. | `Callout`, `CodeBlock`, `ContentsEntry`, `Figure` |
+| Organism | `src/organisms/` | A distinct section of a page, built from molecules and atoms. | `ArticleHeader`, `ContentsList`, `SeriesNav`, `SiteHeader` |
 | Template / page | `apps/web` | Astro layouts and pages. They **only compose** components and handle page layout. | `BaseLayout.astro`, `index.astro` |
 
 Rules for the levels:

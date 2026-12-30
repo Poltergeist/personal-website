@@ -74,7 +74,7 @@ Colour is used sparingly, like ink on paper. Most of the page is neutral.
 
 ## Components
 
-Existing in `@site/ui`: Button, DateTime, NavLink, SmallCaps, Tag, ThemeToggle (atoms); Callout, ContentsEntry (molecules); ArticleHeader, ContentsList, SiteHeader, SiteFooter (organisms).
+Existing in `@site/ui`: Button, DateTime, NavLink, PullQuote, Sidenote, SmallCaps, Tag, ThemeToggle (atoms); Callout, CodeBlock, ContentsEntry, Figure (molecules); ArticleHeader, ContentsList, SeriesNav, SiteHeader, SiteFooter (organisms). Drop cap, section breaks and tables are article styles in the tokens, because Markdown produces them.
 
 How components are built (atomic design, component first, rigid over flexible, composition over configuration): see `packages/ui/README.md`.
 
