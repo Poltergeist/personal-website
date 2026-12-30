@@ -47,8 +47,4 @@ Personal website and blog of Sp3c1. pnpm monorepo; see `README.md` for the layou
 
 ## Open work
 
-Remove items when they are done.
-
-- Owner's text: the home page intro line (`apps/web/src/pages/index.astro`, similar text in `apps/web/src/pages/og/[slug].png.ts`), the About page, and a first real article. The current article is a placeholder.
-- Custom domain sp3c1.com: DNS records, then Settings → Pages, then a new deploy. Steps are in `README.md`.
-- Later, not now: a listing page per topic (`/topics/…`).
+Open work is in GitHub Issues: run `gh issue list`. Close an issue from the commit that finishes it (`Closes #3`). Issues are public.
