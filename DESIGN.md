@@ -65,7 +65,7 @@ Colour is used sparingly, like ink on paper. Most of the page is neutral.
 - **Mobile first:** everything must work at 375px before it gets wider.
 - **Article page:** one reading column at the measure; header and footer are quiet.
 - **Spacing:** Tailwind's 4px scale only, no arbitrary values.
-- **Annotations are sidenotes:** on wide screens they sit in the right margin next to the line they refer to; on small screens they become numbered notes that expand inline when tapped.
+- **Annotations are sidenotes:** on wide screens they sit in the right margin next to the line they refer to; on small screens they become numbered notes that expand inline when tapped. The margin version starts at 1280px (`xl`).
 - **Home page = table of contents** (like a book's contents page):
   - one short intro line about Sp3c1
   - a "Contents" list grouped by year
@@ -79,19 +79,19 @@ Existing in `@site/ui`: Button, DateTime, NavLink, PullQuote, Sidenote, SmallCap
 How components are built (atomic design, component first, rigid over flexible, composition over configuration): see `packages/ui/README.md`.
 
 - **Shape:** 4px corners, 2px borders, soft shadows (as set in the tokens).
-- **Likely needed for articles:**
+- **Article components** (all built):
   - article header (kicker, title, dek, dateline; see Typography → Article devices)
   - sidenote
   - figure with caption
-  - table
+  - table (plain Markdown, styled by the tokens)
   - pull quote
   - series navigation ("part 2 of 4")
   - article list (typographic, see Layout)
 - **Code blocks:**
   - filename or language label above the block (UI face, small, muted)
-  - copy button, shown on hover and keyboard focus (the only island in a typical article)
+  - copy button, shown on hover and keyboard focus, always visible on touch screens (a small shared script, not an island: code blocks come from Markdown, which cannot carry one)
   - line numbers in the gutter (muted, not selectable)
-  - highlighted lines, plus added/removed lines for diffs, using the palette's soft tints
+  - highlighted lines, plus added/removed lines for diffs, using the palette's soft tints: blue for highlighted, green for added, red for removed
   - colours come from the `--astro-code-*` tokens
 - **Article lists are typographic** (title, date, topic, as on the contents page), never a row of cards.
 

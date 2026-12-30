@@ -2,7 +2,10 @@
 
 The single source of truth for the site's design tokens.
 
-- `tokens.css`: Tailwind v4 `@theme` with fonts, type scale, palettes, semantic colours, radii, shadows and motion, plus base and `prose-article` styles.
+- `tokens.css`: Tailwind v4 `@theme` with fonts, type scale, palettes, semantic colours, radii, shadows and motion, plus base styles and these utilities:
+  - `prose-article`: styles for Markdown content, including the drop cap, section breaks and tables.
+  - `small-caps`: real small caps with old-style figures. Pair with `font-body`; the other faces have none.
+  - `code-lines`: line numbers and highlighted, added and removed lines, used by `CodeBlock`.
 - `tokens.json`: the decisions behind it. The wizard loads this file when it starts.
 
 **Do not edit these files by hand.** Run `pnpm wizard` from the repo root, change what you need, then click **Save to project**.

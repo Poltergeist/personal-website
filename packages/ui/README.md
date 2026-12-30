@@ -87,6 +87,19 @@ import { Callout, ThemeToggle } from "@site/ui";
 <ThemeToggle client:load />   <!-- only interactive components need a client:* directive -->
 ```
 
+`CodeBlock` is static, but its copy button needs a script. Call it once on any page that shows code blocks:
+
+```astro
+<script>
+  import { setupCopyButtons } from "@site/ui";
+  setupCopyButtons();
+</script>
+```
+
+In articles you never write `<CodeBlock>` yourself: `apps/web/src/mdx/components.tsx` renders every Markdown code fence with it.
+
+Internal links are passed in by the site, because it may live at a sub-path: `SiteHeader` takes `homeHref`, links take `href`.
+
 The consuming stylesheet must scan this package for class names: `@source "<path>/packages/ui/src";`.
 
 Components can be placed inside an article (`prose-article`): article styles only apply to elements without a class (plain Markdown output), so components keep their own look. When a component renders a link, heading, list, quote, image, inline `code` or `<mark>` itself, give it a class. Content passed in as `children` (for example a link inside a `Callout`) has no class and correctly gets the article styling.

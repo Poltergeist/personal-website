@@ -32,6 +32,9 @@ pnpm monorepo for my personal site and blog.
 
 `Sidenote`, `PullQuote`, `Figure` and `Callout` are imported from `@site/ui` at the top of the file.
 
+How it is wired in `apps/web`: `astro.config.mjs` reads the file name, highlights and diff markers from code fences,
+`src/mdx/components.tsx` maps Markdown elements to `@site/ui` components, and `src/content.config.ts` defines the frontmatter.
+
 ## Deploying
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`); pull requests only run the checks.
