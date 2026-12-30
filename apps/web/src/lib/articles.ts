@@ -19,6 +19,15 @@ export function byYear(articles: Article[]): Array<[number, Article[]]> {
   return [...groups];
 }
 
+/** All parts of an article's series in reading order; empty if it is not in one. */
+export function seriesOf(article: Article, all: Article[]): Article[] {
+  const name = article.data.series?.name;
+  if (!name) return [];
+  return all
+    .filter((a) => a.data.series?.name === name)
+    .sort((a, b) => a.data.series!.part - b.data.series!.part);
+}
+
 const WORDS_PER_MINUTE = 230;
 
 /** Reading time in minutes, from the MDX source (code and markup count a little; close enough). */

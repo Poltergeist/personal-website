@@ -16,6 +16,22 @@ pnpm monorepo for my personal site and blog.
 - Drafts show up in `pnpm dev` and are left out of the build, the RSS feed and the sitemap.
 - Components from `@site/ui` can be imported in MDX: `import { Callout } from "@site/ui";`
 
+### Article devices
+
+| Device | How to write it |
+|---|---|
+| Drop cap | Automatic when the article starts with a paragraph |
+| Section break | `---` on its own line |
+| Table | A Markdown table |
+| Code block | ` ```ts title="theme.ts" {2,4-5} `: file name and highlighted lines, both optional |
+| Diff lines | End a line with `// [!code ++]` or `// [!code --]` |
+| Sidenote | `<Sidenote n={1}>Text</Sidenote>` inside a paragraph, right after the word; number them yourself |
+| Pull quote | `<PullQuote>A sentence from the article.</PullQuote>` |
+| Figure | `<Figure caption="…">` with the image inside, blank lines around a Markdown image |
+| Series | Frontmatter `series: { name: "…", part: 1 }` on every part |
+
+`Sidenote`, `PullQuote`, `Figure` and `Callout` are imported from `@site/ui` at the top of the file.
+
 ## Deploying
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`); pull requests only run the checks.

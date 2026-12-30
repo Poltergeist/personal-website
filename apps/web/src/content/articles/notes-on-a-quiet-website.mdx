@@ -6,7 +6,7 @@ date: 2026-12-30
 draft: true
 ---
 
-import { Callout } from "@site/ui";
+import { Callout, Figure, PullQuote, Sidenote } from "@site/ui";
 
 {/* Placeholder article: it exercises every element the article styles cover. Rewrite or delete it before publishing. */}
 
@@ -22,18 +22,43 @@ Speed matters. So does a clear structure. A reader who cannot tell where an arti
 
 ## Where I disagree
 
-Most of what makes a site feel *designed* is decoration: gradients, cards, icons next to every heading. None of it helps reading. Books solved hierarchy centuries ago with size, italics, small caps and a few rules, and that is all this site uses.
+Most of what makes a site feel *designed* is decoration: gradients, cards, icons next to every heading. None of it helps reading. Books solved hierarchy centuries ago<Sidenote n={1}>Margin notes are older still: readers were writing them long before printers set them.</Sidenote> with size, italics, small caps and a few rules, and that is all this site uses.
+
+<PullQuote>What I want from it is closer to what I want from a good paperback.</PullQuote>
+
+Each kind of text gets one face and keeps it:
+
+| Role | Face | Size |
+|---|---|---|
+| Headings | DM Serif Display | 28–84px |
+| Body | Literata | 20px |
+| Labels | Instrument Sans | 15px |
+
+In short:
 
 - Headings in a display serif
 - Body text in a book face with real small caps
 - Labels and navigation in a quiet sans
 
-The code is just as plain. A theme toggle is the only script on most pages:
+The code is just as plain. The theme toggle needs only a few lines:
 
-```ts
+```ts title="theme.ts" {1}
 const saved = localStorage.getItem("theme");
-if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+if (saved) root.dataset.theme = saved; // [!code --]
+if (saved === "light" || saved === "dark") { // [!code ++]
+  root.dataset.theme = saved; // [!code ++]
+} // [!code ++]
 ```
+
+<Figure caption="The heading sizes, each a third larger than the last.">
+  <svg viewBox="0 0 600 110" role="img" aria-label="Five bars, each taller than the one before" className="w-full text-primary">
+    <rect x="10" y="72" width="90" height="28" fill="currentColor" />
+    <rect x="130" y="62" width="90" height="38" fill="currentColor" />
+    <rect x="250" y="50" width="90" height="50" fill="currentColor" />
+    <rect x="370" y="33" width="90" height="67" fill="currentColor" />
+    <rect x="490" y="11" width="90" height="89" fill="currentColor" />
+  </svg>
+</Figure>
 
 <Callout tone="info">
   <p>The site is static. Interactive parts load only where an article needs them.</p>

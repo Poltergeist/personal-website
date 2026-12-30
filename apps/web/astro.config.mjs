@@ -2,6 +2,7 @@
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import { transformerMetaHighlight, transformerNotationDiff, transformerNotationHighlight } from "@shikijs/transformers";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
@@ -10,6 +11,18 @@ import { defineConfig } from "astro/config";
 const site = process.env.SITE_URL || "https://sp3c1.com";
 const base = process.env.BASE_PATH || "/";
 
+/**
+ * Passes title="file.ts" from a code fence on to <CodeBlock>.
+ * @type {ReturnType<typeof transformerNotationDiff>}
+ */
+const fenceTitle = {
+  name: "fence-title",
+  pre(node) {
+    const title = this.options.meta?.__raw?.match(/title="([^"]*)"/)?.[1];
+    if (title) node.properties["data-title"] = title;
+  },
+};
+
 export default defineConfig({
   site,
   base,
@@ -17,7 +30,11 @@ export default defineConfig({
   integrations: [react(), mdx(), sitemap()],
   markdown: {
     // Code colours come from the --astro-code-* variables in @site/tokens
-    shikiConfig: { theme: "css-variables" },
+    shikiConfig: {
+      theme: "css-variables",
+      // ```ts title="file.ts" {2,4-5}   or  // [!code highlight], // [!code ++], // [!code --]
+      transformers: [fenceTitle, transformerMetaHighlight(), transformerNotationHighlight(), transformerNotationDiff()],
+    },
   },
   vite: {
     plugins: [tailwindcss()],

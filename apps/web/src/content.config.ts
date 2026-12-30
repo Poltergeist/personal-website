@@ -13,6 +13,8 @@ const articles = defineCollection({
     topic: z.string(),
     date: z.coerce.date(),
     /** Drafts are shown by `pnpm dev` and left out of the build. */
+    /** Articles with the same series name are linked in order of part. */
+    series: z.object({ name: z.string(), part: z.number().int().positive() }).optional(),
     draft: z.boolean().default(false),
   }),
 });

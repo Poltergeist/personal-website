@@ -1,15 +1,16 @@
 ---
 import { render } from "astro:content";
-import { ArticleHeader, Callout } from "@site/ui";
+import { ArticleHeader, Callout, SeriesNav, SeriesPart } from "@site/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getArticles, readingTime, type Article } from "../../lib/articles";
+import { articleUrl, getArticles, readingTime, seriesOf, type Article } from "../../lib/articles";
+import { mdxComponents } from "../../mdx/components";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
-  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article, series: seriesOf(article, articles) } }));
 }
 
-const { article } = Astro.props as { article: Article };
+const { article, series } = Astro.props as { article: Article; series: Article[] };
 const { Content } = await render(article);
 const { title, dek, topic, date, draft } = article.data;
 ---
@@ -27,7 +28,27 @@ const { title, dek, topic, date, draft } = article.data;
       )
     }
     <div class="prose-article mt-10">
-      <Content />
+      <Content components={mdxComponents} />
     </div>
+    {
+      series.length > 1 && (
+        <div class="mt-16">
+          <SeriesNav
+            name={article.data.series!.name}
+            part={series.findIndex((a) => a.id === article.id) + 1}
+            total={series.length}
+          >
+            {series.map((a) => (
+              <SeriesPart href={a.id === article.id ? undefined : articleUrl(a)}>{a.data.title}</SeriesPart>
+            ))}
+          </SeriesNav>
+        </div>
+      )
+    }
   </article>
 </BaseLayout>
+
+<script>
+  import { setupCopyButtons } from "@site/ui";
+  setupCopyButtons();
+</script>
