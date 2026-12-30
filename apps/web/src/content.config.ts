@@ -30,4 +30,19 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { articles, pages };
+// Yu-Gi-Oh! decklists in German, unlisted: blue-eyes.mdx → /yugioh/blue-eyes. Notes on the deck go in the body.
+const yugioh = defineCollection({
+  loader: glob({ pattern: "*.mdx", base: "./src/content/yugioh" }),
+  schema: z.object({
+    title: z.string(),
+    /** One-sentence italic subtitle. */
+    dek: z.string(),
+    /** When the list was last changed. */
+    date: z.coerce.date(),
+    /** The deck as exported by a deck builder (YDK). After changing it, run `pnpm cards`. */
+    ydk: z.string(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articles, pages, yugioh };

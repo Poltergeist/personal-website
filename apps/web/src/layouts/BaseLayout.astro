@@ -14,9 +14,13 @@ interface Props {
   type?: "website" | "article";
   /** Name of the preview image in /og; the general one by default. */
   image?: string;
+  /** Language of the page content; the header and footer stay English. */
+  lang?: "en" | "de";
+  /** Reachable only by its address: asks search engines not to index the page. */
+  unlisted?: boolean;
 }
 
-const { title, description, type = "website", image = "site" } = Astro.props;
+const { title, description, type = "website", image = "site", lang = "en", unlisted = false } = Astro.props;
 const fullTitle = title ? `${title} · Sp3c1` : "Sp3c1";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const previewImage = new URL(url(`og/${image}.png`), Astro.site);
@@ -30,6 +34,7 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/+$/, "") === u
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {unlisted && <meta name="robots" content="noindex, nofollow" />}
     <meta name="description" content={description} />
     {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <link rel="canonical" href={canonical} />
@@ -61,7 +66,7 @@ const isCurrent = (path: string) => Astro.url.pathname.replace(/\/+$/, "") === u
       <NavLink href={url("rss.xml")}>RSS</NavLink>
       <ThemeToggle />
     </SiteHeader>
-    <main class="w-full flex-1 px-5 py-12 sm:py-16">
+    <main lang={lang} class="w-full flex-1 px-5 py-12 sm:py-16">
       <slot />
     </main>
     <SiteFooter>

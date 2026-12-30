@@ -1,0 +1,226 @@
+{
+  "8240199": {
+    "name": "Weiser mit den blauen Augen",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Hexer/Empfänger/Effekt · LICHT · Stufe 1 · ATK 0 · DEF 1500",
+    "text": "Wenn diese Karte als Normalbeschwörung beschworen wird: Du kannst deiner Hand 1 LICHT Empfänger der Stufe 1 von deinem Deck hinzufügen, außer „Weiser mit den blauen Augen“. Du kannst diese Karte abwerfen und dann 1 Effektmonster wählen, das du kontrollierst; lege es auf den Friedhof und falls du dies tust, beschwöre 1 „Blauäugig“-Monster als Spezialbeschwörung von deinem Deck. Du kannst diesen Effekt von „Weiser mit den blauen Augen“ nur einmal pro Spielzug verwenden."
+  },
+  "10045474": {
+    "name": "Unendliche Unbeständigkeit",
+    "group": "trap",
+    "label": "Normal",
+    "facts": "Normale Fallenkarte",
+    "text": "Wähle 1 offenes Monster, das dein Gegner kontrolliert; annulliere seine Effekte (bis zum Ende dieses Spielzugs), dann, falls diese Karte vor der Aktivierung gesetzt war und bei der Auflösung auf dem Spielfeld liegt, werden für den Rest dieses Spielzugs alle anderen Zauber-/Falleneffekte in dieser Spalte annulliert. Falls du keine Karten kontrollierst, kannst du diese Karte von deiner Hand aktivieren."
+  },
+  "10515412": {
+    "name": "Lichtsturm-Drache",
+    "group": "monster",
+    "label": "Synchro",
+    "facts": "Drache/Synchro/Effekt · LICHT · Stufe 9 · ATK 2700 · DEF 3000",
+    "text": "1 Empfänger + 1+ Nicht-Empfänger\nFalls diese Karte als Spezialbeschwörung beschworen wird: Du kannst Zauber/Fallen auf dem Spielfeld bis zur Anzahl der Normalen Monster in deinem Friedhof +1 wählen; zerstöre sie. Falls diese Karte durch Kampf oder einen Karteneffekt zerstört wird: Du kannst 1 Zauber/Falle in deinem Friedhof wählen; setze ihn oder sie, aber er oder sie kann nicht aktiviert werden, es sei denn, du kontrollierst ein Normales Monster. Du kannst jeden Effekt von „Lichtsturm-Drache“ nur einmal pro Spielzug verwenden."
+  },
+  "11443677": {
+    "name": "Blauäugiger Drachentyrann",
+    "group": "monster",
+    "label": "Fusion",
+    "facts": "Drache/Fusion/Effekt · LICHT · Stufe 8 · ATK 3400 · DEF 2900",
+    "text": "„Blauäugiger w. Drache“ + 1 Drache-Monster\nMuss erst entweder als Fusionsbeschwörung beschworen werden oder als Spezialbeschwörung von deinem Extra Deck beschworen werden, indem du 1 „Blauäugiger w. Drache“, der mit einem Fusionsmonster ausgerüstet ist, als Tribut anbietest. Bleibt von Fallenkarten und -effekten unberührt. Kann alle Monster, die dein Gegner kontrolliert, je einmal angreifen. Einmal pro Spielzug, am Ende des Damage Steps, falls diese Karte gekämpft hat: Du kannst 1 Falle in deinem Friedhof wählen; setze sie."
+  },
+  "14558127": {
+    "name": "Aschenblüte & Freudiger Frühling",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Zombie/Empfänger/Effekt · FEUER · Stufe 3 · ATK 0 · DEF 1800",
+    "text": "Wenn eine Karte oder ein Effekt aktiviert wird, die oder der einen dieser Effekte enthält (Schnelleffekt): Du kannst diese Karte abwerfen; annulliere jenen Effekt.\n●Eine Karte vom Deck der Hand hinzufügen.\n●Spezialbeschwörung vom Deck durchführen.\n●Eine Karte vom Deck auf den Friedhof legen.\nDu kannst diesen Effekt von „Aschenblüte & Freudiger Frühling“ nur einmal pro Spielzug verwenden."
+  },
+  "17725109": {
+    "name": "Gebrüll der Blauaugen-Drachen",
+    "group": "spell",
+    "label": "Normal",
+    "facts": "Normale Zauberkarte",
+    "text": "Beschwöre 1 „Blauäugig“-Monster als Spezialbeschwörung von deinem Deck, deinem Friedhof oder deinen verbannten Karten in die Verteidigungsposition (aber falls du nicht „Blauäugiger w. Drache“ kontrollierst, kannst du durch diesen Effekt nur „Blauäugiger w. Drache“ als Spezialbeschwörung beschwören), zusätzlich kannst du für den Rest dieses Spielzugs keine Spezialbeschwörungen vom Extra Deck durchführen, außer von Drache-Monstern. Du kannst diese Karte von deinem Friedhof verbannen; beschwöre 1 Fusionsmonster als Fusionsbeschwörung von deinem Extra Deck und verwende dafür Monster von deiner Hand oder Spielfeldseite, darunter ein „Blauäugig“-Monster. Du kannst nur 1 Effekt von „Gebrüll der Blauaugen-Drachen“ pro Spielzug verwenden und in jenem Spielzug nur einmal."
+  },
+  "17947697": {
+    "name": "Maid des Weißen",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Hexer/Empfänger/Effekt · LICHT · Stufe 1 · ATK 0 · DEF 0",
+    "text": "Du kannst diese Karte von deiner Hand oder Spielfeldseite auf den Friedhof legen; lege 1 „Wahres Licht“ von deiner Hand, deinem Deck oder deinem Friedhof offen in deine Zauber- & Fallenzone. Falls du „Blauäugiger w. Drache“ als Spezialbeschwörung beschwörst, solange sich diese Karte in deinem Friedhof befindet (außer während des Damage Steps): Du kannst diese Karte als Spezialbeschwörung beschwören. Wenn eine Karte oder ein Effekt aktiviert wird, die oder der diese Karte auf dem Spielfeld als Ziel wählt, oder wenn diese Karte als Ziel für einen Angriff gewählt wird (Schnelleffekt): Du kannst 1 „Blauäugiger w. Drache“ oder 1 LICHT Empfänger der Stufe 1 als Spezialbeschwörung von deinem Friedhof beschwören. Du kannst jeden Effekt von „Maid des Weißen“ nur einmal pro Spielzug verwenden."
+  },
+  "24361622": {
+    "name": "Priesterliches Siegel der Himmlischen Sphären",
+    "group": "monster",
+    "label": "Link",
+    "facts": "Drache/Link/Effekt · LICHT · Link-2 · ATK 0",
+    "text": "2 Drache-Monster\nEinmal pro Spielzug des Gegners, falls diese Karte in der Extra-Monsterzone liegt (Schnelleffekt): Du kannst 1 Monster von deiner Hand oder Spielfeldseite als Tribut anbieten; gib 1 offene Karte vom Spielfeld auf die Hand zurück. Falls diese Karte als Tribut angeboten wird: Beschwöre 1 Drache-Monster als Spezialbeschwörung von deiner Hand oder deinem Deck und seine ATK/DEF werden zu 0. Du kannst diesen Effekt von „Priesterliches Siegel der Himmlischen Sphären“ nur einmal pro Spielzug verwenden."
+  },
+  "24382602": {
+    "name": "Mausoleum des Weißen",
+    "group": "spell",
+    "label": "Spielfeld",
+    "facts": "Spielfeldzauberkarte",
+    "text": "Während deiner Main Phase kannst du zusätzlich zu deiner Normalbeschwörung / deinem Setzen 1 LICHT Empfänger der Stufe 1 als Normalbeschwörung beschwören. (Du kannst diesen Effekt nur einmal pro Spielzug erhalten.) Einmal pro Spielzug: Du kannst 1 offenes Monster wählen, das du kontrollierst; lege 1 Normales Monster von deiner Hand oder deinem Deck auf den Friedhof und falls du dies tust, erhält das als Ziel gewählte Monster bis zum Ende dieses Spielzugs ATK/DEF in Höhe der Stufe des auf den Friedhof gelegten Monsters x 100 (selbst falls diese Karte das Spielfeld verlässt). Du kannst diese Karte von deinem Friedhof verbannen; füge deiner Hand 1 „Drachenodem der Zerstörung“ von deinem Deck hinzu."
+  },
+  "26268488": {
+    "name": "Sternenstaub-Sifr-Götterdrache",
+    "group": "monster",
+    "label": "Synchro",
+    "facts": "Drache/Synchro/Effekt · LICHT · Stufe 12 · ATK 4000 · DEF 4000",
+    "text": "1 Empfänger-Synchromonster + 2+ Nicht-Empfänger-Synchromonster\nMuss als Synchrobeschwörung beschworen werden. Das erste Mal, dass jede Karte, die du kontrollierst, in jedem Spielzug durch Kampf oder einen Karteneffekt zerstört würde, wird sie nicht zerstört. Einmal pro Spielzug, wenn dein Gegner einen Monstereffekt aktiviert (Schnelleffekt): Du kannst jenen Effekt annullieren und falls du dies tust, zerstöre 1 Karte auf dem Spielfeld. Du kannst diese Karte von deinem Friedhof verbannen und dann 1 „Sternenstaub“-Monster der Stufe 8 oder niedriger in deinem Friedhof wählen; beschwöre es als Spezialbeschwörung."
+  },
+  "27204311": {
+    "name": "Nibiru, das Urwesen",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Fels/Effekt · LICHT · Stufe 11 · ATK 3000 · DEF 600",
+    "text": "Während der Main Phase, falls dein Gegner in diesem Spielzug 5 oder mehr Monster als Normal- oder Spezialbeschwörung beschworen hat (Schnelleffekt): Du kannst so viele offene Monster auf dem Spielfeld als Tribut anbieten wie möglich und falls du dies tust, beschwöre diese Karte als Spezialbeschwörung von deiner Hand, dann beschwöre 1 „Urwesen-Spielmarke“ (Fels/LICHT/Stufe 11/ATK ?/DEF ?) als Spezialbeschwörung auf die Spielfeldseite deines Gegners (ATK/DEF dieser Spielmarke werden gleich der Summe der Grund-ATK/DEF der als Tribut angebotenen Monster). Du kannst diesen Effekt von „Nibiru, das Urwesen“ nur einmal pro Spielzug verwenden."
+  },
+  "29095457": {
+    "name": "Bohrstrahl des Urerzes",
+    "group": "spell",
+    "label": "Schnell",
+    "facts": "Schnellzauberkarte",
+    "text": "Zeige 1 „Urerz“-Karte oder 1 Normales Monster in deiner Hand vor, außer „Bohrstrahl des Urerzes“, (oder falls du ein „Urerz“-Monster der Stufe 5 oder höher oder ein Normales Monster kontrollierst, außer einer Spielmarke, kannst du diesen Effekt aktivieren, ohne eine Karte vorzuzeigen) und wähle dann 1 offene Karte auf dem Spielfeld; annulliere ihre Effekte und falls du dies tust, verbanne sie. Während deiner Main Phase, falls du ein „Urerz“-Monster kontrollierst: Du kannst diese Karte von deinem Friedhof setzen. Du kannst jeden Effekt von „Bohrstrahl des Urerzes“ nur einmal pro Spielzug verwenden."
+  },
+  "30397786": {
+    "name": "Blauäugiger w. Drache, das weiße Phantomungeheuer",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Drache/Effekt · LICHT · Stufe 8 · ATK 3000 · DEF 2500",
+    "text": "Wenn diese Karte vom Deck deiner Hand hinzugefügt wird oder ein Monster, das du kontrollierst, durch Kampf zerstört wird: Du kannst diese Karte in deiner Hand vorzeigen; beschwöre sie als Spezialbeschwörung. Falls diese Karte als Spezialbeschwörung von der Hand oder dem Deck beschworen wird: Du kannst alle Monster zerstören, die dein Gegner kontrolliert, zusätzlich kannst du für den Rest dieses Spielzugs nur mit „Blauäugig“-Monstern direkt angreifen. Du kannst jeden der vorherigen Effekte von „Blauäugiger w. Drache, das weiße Phantomungeheuer“ nur einmal pro Spielzug verwenden. Wenn eine Karte oder ein Effekt aktiviert wird, die oder der diese Karte auf dem Spielfeld als Ziel wählt (Schnelleffekt): Du kannst 1 Karte abwerfen; annulliere jenen Effekt."
+  },
+  "33698022": {
+    "name": "Schwarzer Rosen-Mondlichtdrache",
+    "group": "monster",
+    "label": "Synchro",
+    "facts": "Drache/Synchro/Effekt · LICHT · Stufe 7 · ATK 2400 · DEF 1800",
+    "text": "1 Empfänger + 1+ Nicht-Empfänger\nFalls diese Karte als Spezialbeschwörung beschworen wird oder ein oder mehr Monster der Stufe 5 oder höher als Spezialbeschwörung auf die Spielfeldseite deines Gegners beschworen werden: Wähle 1 als Spezialbeschwörung beschworenes Monster, das dein Gegner kontrolliert; gib jenes gewählte Ziel auf die Hand zurück. Du kannst diesen Effekt von „Schwarzer Rosen-Mondlichtdrache“ nur einmal pro Spielzug verwenden."
+  },
+  "33854624": {
+    "name": "Abgeheuerlicher Magnamhut",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Drache/Effekt · FINSTERNIS · Stufe 6 · ATK 2500 · DEF 2000",
+    "text": "Du kannst 1 LICHT oder FINSTERNIS Monster in einem beliebigen Friedhof wählen; verbanne es und falls du dies tust, beschwöre diese Karte als Spezialbeschwörung von deiner Hand. Dies ist ein Schnelleffekt, falls dein Gegner ein Monster kontrolliert. Falls diese Karte als Spezialbeschwörung beschworen wird: Du kannst diesen Effekt aktivieren; während der End Phase dieses Spielzugs, füge deiner Hand 1 Drache-Monster von deinem Deck oder Friedhof hinzu, außer „Abgeheuerlicher Magnamhut“. Du kannst jeden Effekt von „Abgeheuerlicher Magnamhut“ nur einmal pro Spielzug verwenden."
+  },
+  "42097666": {
+    "name": "Geist mit den blauen Augen",
+    "group": "monster",
+    "label": "Link",
+    "facts": "Drache/Link/Effekt · LICHT · Link-1 · ATK 300",
+    "text": "1 Drache- oder Hexer-Monster der Stufe 4 oder niedriger\nDu kannst keine Spezialbeschwörungen durchführen, außer von Drache-Monstern. Du kannst jeden der folgenden Effekte von „Geist mit den blauen Augen“ nur einmal pro Spielzug verwenden. Falls diese Karte als Linkbeschwörung beschworen wird: Du kannst 1 „Mausoleum des Weißen“ von deinem Deck nehmen und es entweder deiner Hand hinzufügen oder auf den Friedhof legen. Du kannst diese Karte als Tribut anbieten; beschwöre 1 „Blauäugig“-Monster als Spezialbeschwörung von deiner Hand oder deinem Friedhof, aber falls du durch diesen Effekt ein Effektmonster als Spezialbeschwörung von deinem Friedhof beschworen hast, kann es nicht angreifen und seine Effekte werden annulliert."
+  },
+  "43219114": {
+    "name": "Majestät der weißen Drachen",
+    "group": "trap",
+    "label": "Normal",
+    "facts": "Normale Fallenkarte",
+    "text": "Zeige bis zu 3 der „Blauäugiger w. Drache“ in deiner Hand, offen in deiner Monsterzone und/oder in deinem Friedhof, dann zerstöre dieselbe Anzahl Karten, die dein Gegner kontrolliert. Du kannst diese Karte von deinem Friedhof verbannen; beschwöre 1 Ritualmonster als Ritualbeschwörung von deiner Hand, indem du einen oder mehr „Blauäugiger w. Drache“, deren gemeinsame Stufe der Stufe des Ritualmonsters entspricht, von deiner Hand oder Spielfeldseite als Tribut anbietest. Du kannst jeden Effekt von „Majestät der weißen Drachen“ nur einmal pro Spielzug verwenden."
+  },
+  "43321985": {
+    "name": "Antiker Feen-Lebensdrache",
+    "group": "monster",
+    "label": "Synchro",
+    "facts": "Drache/Synchro/Effekt · LICHT · Stufe 8 · ATK 2500 · DEF 3300",
+    "text": "1 Empfänger + 1+ Nicht-Empfänger-Monster\nFalls diese Karte als Synchrobeschwörung beschworen wird: Du kannst 1 Karte ziehen, oder falls sich „Welt der Geister“ auf dem Spielfeld befindet, füge stattdessen deiner Hand 1 LICHT Monster (Ungeheuer, Pflanze oder Fee) oder 1 „Ewiger Sonnenschein“ von deinem Deck hinzu. Du kannst diesen Effekt von „Antiker Feen-Lebensdrache“ nur einmal pro Spielzug verwenden. Dein „Antiker Feendrache“ und Monster, die ihn erwähnen, können angreifen, solange sie in offener Verteidigungsposition liegen (verwende für die Schadensberechnung ihre DEF)."
+  },
+  "56506740": {
+    "name": "Edle Ader des Urerzes",
+    "group": "spell",
+    "label": "Permanent",
+    "facts": "Permanente Zauberkarte",
+    "text": "Wenn diese Karte aktiviert wird: Füge deiner Hand 1 „Urerz“-Karte von deinem Deck hinzu, außer „Edle Ader des Urerzes“. Du kannst 1 Normalen Monsterkartennamen deklarieren; beschwöre 1 deklariertes Normales Monster als Spezialbeschwörung von deiner Hand, deinem Deck oder deinem Friedhof in die Verteidigungsposition, zusätzlich kannst du in diesem Spielzug keine Effekte von als Spezialbeschwörung beschworenen Monstern auf dem Spielfeld aktivieren. Du kannst jeden Effekt von „Edle Ader des Urerzes“ nur einmal pro Spielzug verwenden. Normale Monster und „Urerz“-Monster, die du kontrollierst, erhalten für jedes Normale Monster mit unterschiedlichem Namen in deinem Friedhof 300 ATK."
+  },
+  "56532353": {
+    "name": "Neo-Blauäugiger ultimativer Drache",
+    "group": "monster",
+    "label": "Fusion",
+    "facts": "Drache/Fusion/Effekt · LICHT · Stufe 12 · ATK 4500 · DEF 3800",
+    "text": "„Blauäugiger w. Drache“ + „Blauäugiger w. Drache“ + „Blauäugiger w. Drache“\nAm Ende des Damage Steps, falls diese als Fusionsbeschwörung beschworene Karte angegriffen hat und dies die einzige offene Karte ist, die du kontrollierst: Du kannst 1 „Blauäugig“-Fusionsmonster von deinem Extra Deck auf den Friedhof legen; diese Karte kann sofort noch einmal angreifen. Du kannst diesen Effekt von „Neo-Blauäugiger ultimativer Drache“ zweimal pro Spielzug verwenden. Wenn eine Karte oder ein Effekt aktiviert wird, die oder der ein oder mehr „Blauäugig“-Monster, die du kontrollierst, als Ziel wählt (Schnelleffekt): Du kannst diese Karte von deinem Friedhof verbannen; annulliere die Aktivierung und falls du dies tust, zerstöre jene Karte."
+  },
+  "59438930": {
+    "name": "Geisteroger und Schneehase",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Psi/Empfänger/Effekt · LICHT · Stufe 3 · ATK 0 · DEF 1800",
+    "text": "Wenn der Effekt eines Monsters auf dem Spielfeld aktiviert wird oder wenn der Effekt eines/r Zaubers/Falle aktiviert wird, der oder die bereits offen auf dem Spielfeld liegt (Schnelleffekt): Du kannst diese Karte von deiner Hand oder Spielfeldseite auf den Friedhof legen; zerstöre jene Karte auf dem Spielfeld. Du kannst diesen Effekt von „Geisteroger und Schneehase“ nur einmal pro Spielzug verwenden."
+  },
+  "59822133": {
+    "name": "Blauäugiger Geisterdrache",
+    "group": "monster",
+    "label": "Synchro",
+    "facts": "Drache/Synchro/Effekt · LICHT · Stufe 9 · ATK 2500 · DEF 3000",
+    "text": "1 Empfänger + 1+ „Blauäugig“-Nicht-Empfänger-Monster\nKein Spieler kann 2 oder mehr Monster gleichzeitig als Spezialbeschwörung beschwören. Einmal pro Spielzug, wenn ein Effekt einer Karte im Friedhof aktiviert wird (Schnelleffekt): Du kannst die Aktivierung annullieren. (Schnelleffekt): Du kannst diese als Synchrobeschwörung beschworene Karte als Tribut anbieten; beschwöre 1 LICHT Drache-Synchromonster als Spezialbeschwörung von deinem Extra Deck in die Verteidigungsposition, außer „Blauäugiger Geisterdrache“, aber zerstöre es während der End Phase dieses Spielzugs."
+  },
+  "62089826": {
+    "name": "Wahres Licht",
+    "group": "trap",
+    "label": "Permanent",
+    "facts": "Permanente Fallenkarte",
+    "text": "Dein Gegner kann „Blauäugiger w. Drache“ in deiner Monsterzone nicht als Ziel für Karteneffekte wählen. Falls diese offene Karte von der Zauber- & Fallenzone auf den Friedhof gelegt wird: Zerstöre alle Monster, die du kontrollierst. Du kannst den folgenden Effekt von „Wahres Licht“ nur einmal pro Spielzug verwenden. Du kannst 1 dieser Effekte aktivieren;\n●Beschwöre 1 „Blauäugiger w. Drache“ als Spezialbeschwörung von deiner Hand oder deinem Friedhof.\n●Setze 1 Zauber/Falle, der oder die „Blauäugiger w. Drache“ erwähnt und einen unterschiedlichen Namen als die Karten hat, die du kontrollierst und die sich in deinem Friedhof befinden, von deinem Deck."
+  },
+  "63198739": {
+    "name": "Urerz Drache Ätherberyll",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Drache/Effekt · ERDE · Stufe 4 · ATK 1600 · DEF 0",
+    "text": "Falls diese Karte als Normalbeschwörung beschworen wird: Du kannst 1 „Urerz“-Zauber/Falle von deinem Deck setzen. Du kannst jeden der folgenden Effekte von „Urerz Drache Ätherberyll“ nur einmal pro Spielzug verwenden. Du kannst diese Karte als Tribut anbieten; lege 1 Normales Monster von deinem Deck auf den Friedhof. Während deiner Standby Phase, falls du ein Normales Monster auf deiner Spielfeldseite oder in deinem Friedhof hast: Du kannst diese Karte vom Friedhof deiner Hand hinzufügen."
+  },
+  "63436931": {
+    "name": "Feuerroter Drache",
+    "group": "monster",
+    "label": "Synchro",
+    "facts": "Drache/Synchro/Effekt · LICHT · Stufe 12 · ATK 0 · DEF 0",
+    "text": "1 Empfänger + 1+ Nicht-Empfänger-Monster\nFalls diese Karte als Spezialbeschwörung beschworen wird: Du kannst deiner Hand 1 Zauber/Falle, der oder die „Feuerroter Drache“ erwähnt, von deinem Deck hinzufügen. (Schnelleffekt): Du kannst 1 Synchromonster der Stufe 7 oder höher auf dem Spielfeld wählen, außer „Feuerroter Drache“; lege diese Karte ins Extra Deck zurück und falls du dies tust, beschwöre 1 Drache-Synchromonster mit derselben Stufe wie das als Ziel gewählte Monster als Spezialbeschwörung von deinem Extra Deck (dies wird als Synchrobeschwörung behandelt). Du kannst jeden Effekt von „Feuerroter Drache“ nur einmal pro Spielzug verwenden."
+  },
+  "67886895": {
+    "name": "Tiefäugiger weißer Drache, der blaue Abgrund",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Drache/Effekt · LICHT · Stufe 10 · ATK 0 · DEF 0",
+    "text": "(Diese Karte wird immer als „Blauäugig“-Karte behandelt.)\nDu kannst diese Karte abwerfen; füge deiner Hand 1 LICHT Empfänger der Stufe 1 von deinem Deck hinzu. Falls ein „Blauäugig“-Ritualmonster oder „Blauäugiger w. Drache“ auf deinen Friedhof gelegt wird (außer während des Damage Steps): Du kannst 1 von ihnen im Friedhof wählen; beschwöre diese Karte als Spezialbeschwörung von deinem Friedhof (falls sie dort lag, als das Monster gelegt wurde) oder deiner Hand (selbst falls nicht) und falls du dies tust, werden ihre ATK gleich denen jenes gewählten Ziels, zusätzlich verbanne sie, wenn sie das Spielfeld verlässt. Du kannst jeden Effekt von „Tiefäugiger weißer Drache, der blaue Abgrund“ nur einmal pro Spielzug verwenden."
+  },
+  "80326401": {
+    "name": "Wunsch nach blauen Augen",
+    "group": "spell",
+    "label": "Normal",
+    "facts": "Normale Zauberkarte",
+    "text": "Wirf 1 Karte ab; füge deiner Hand 1 LICHT Empfänger der Stufe 1 und 1 Zauber/Falle, der oder die „Blauäugiger w. Drache“ erwähnt, von deinem Deck hinzu, außer „Wunsch nach blauen Augen“. Du kannst diese Karte von deinem Friedhof verbannen und dann 1 „Blauäugiger w. Drache“ wählen, den du kontrollierst; rüste ihn mit 1 „Blauäugig“-Monster von deinem Extra Deck als Ausrüstungszauber aus, der ihm 400 ATK gibt. Du kannst jeden Effekt von „Wunsch nach blauen Augen“ nur einmal pro Spielzug verwenden."
+  },
+  "89604813": {
+    "name": "Blauäugiger ultimativer Geisterdrache",
+    "group": "monster",
+    "label": "Synchro",
+    "facts": "Drache/Synchro/Effekt · LICHT · Stufe 12 · ATK 3500 · DEF 4000",
+    "text": "2+ Empfänger + 1 „Blauäugig“-Nicht-Empfänger-Monster\nDein Gegner kann keine Karten von deinem Friedhof verbannen. Du kannst jeden der folgenden Effekte von „Blauäugiger ultimativer Geisterdrache“ nur einmal pro Spielzug verwenden. Wenn eine Karte oder ein Effekt auf dem Spielfeld aktiviert wird (Schnelleffekt): Du kannst die Aktivierung annullieren und falls du dies tust, erhält diese Karte bis zum Ende dieses Spielzugs 1000 ATK. Falls diese Karte durch Kampf oder einen Karteneffekt zerstört wird: Du kannst 1 LICHT Drache-Monster als Spezialbeschwörung von deinem Friedhof beschwören, außer „Blauäugiger ultimativer Geisterdrache“."
+  },
+  "89631139": {
+    "name": "Blauäugiger w. Drache",
+    "group": "monster",
+    "label": "Normal",
+    "facts": "Drache/Normal · LICHT · Stufe 8 · ATK 3000 · DEF 2500",
+    "text": "Dieser legendäre Drache ist eine mächtige Zerstörungsmaschine. Er ist buchstäblich unbesiegbar, nur wenige haben diese Furcht einflößende Kreatur gesehen und lange genug gelebt, um davon zu berichten."
+  },
+  "93437091": {
+    "name": "Bingo-Maschine, los!!!",
+    "group": "spell",
+    "label": "Normal",
+    "facts": "Normale Zauberkarte",
+    "text": "Zeige 3 Karten von deinem Deck vor, die jeweils mindestens 1 der unten aufgeführten Kriterien erfüllen, dein Gegner bestimmt zufällig 1 von ihnen, die du deiner Hand hinzufügst, und du mischst die restlichen in dein Deck. Du kannst nur 1 „Bingo-Maschine, los!!!“ pro Spielzug aktivieren.\n●„Blauäugig“-Monster\n●Zauber/Falle, der oder die „Blauäugiger w. Drache“ oder „Blauäugiger ultimativer Drache“ erwähnt, außer „Bingo-Maschine, los!!!“"
+  },
+  "94145021": {
+    "name": "Kauz & Schlossvogel",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Hexer/Effekt · WIND · Stufe 1 · ATK 0 · DEF 0",
+    "text": "Falls der Hand deines Gegners eine oder mehr Karten vom Main Deck hinzugefügt werden, außer während der Draw Phase (Schnelleffekt): Du kannst diese Karte von deiner Hand auf den Friedhof legen; für den Rest dieses Spielzugs können keine Karten vom Main Deck eines beliebigen Spielers der Hand hinzugefügt werden."
+  },
+  "97268402": {
+    "name": "Effektverschleierin",
+    "group": "monster",
+    "label": "Effekt",
+    "facts": "Hexer/Empfänger/Effekt · LICHT · Stufe 1 · ATK 0 · DEF 0",
+    "text": "Während der Main Phase deines Gegners (Schnelleffekt): Du kannst diese Karte von deiner Hand auf den Friedhof legen und dann 1 Effektmonster wählen, das dein Gegner kontrolliert; annulliere bis zum Ende dieses Spielzugs die Effekte jenes offenen Monsters, das dein Gegner kontrolliert."
+  }
+}

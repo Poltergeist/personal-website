@@ -21,6 +21,18 @@ pnpm monorepo for my personal site and blog.
 Standalone pages are MDX files in `apps/web/src/content/pages/`: `about.mdx` → `/about/`. Frontmatter: `title`, `description`
 and `draft`. Published pages appear in the site menu; drafts and their menu links only show in `pnpm dev`.
 
+### Yu-Gi-Oh! decks
+
+German decklists, unlisted: `apps/web/src/content/yugioh/blue-eyes.mdx` → `/yugioh/blue-eyes/`. Nothing links to them, they
+are missing from the sitemap and carry `noindex`. Unlisted is not private: this repository is public, so the files can be
+found here. Do not add `/yugioh/` to a `robots.txt`: it would advertise the address and hide the `noindex` from crawlers.
+
+1. Create the file with `title`, `dek`, `date` and `draft: true`, and paste the deck builder's YDK export, indented, under `ydk: |`.
+   Notes about the deck go below the frontmatter (optional).
+2. Run `pnpm cards`. It writes the official German names and texts to `apps/web/src/data/cards.json` and the card
+   images (English only) to `apps/web/src/assets/yugioh/`. Commit both. It stops
+   with a list if a passcode is unknown or a card has no German version. Sources: YGOPRODeck and YGOResources.
+
 ### Preview images
 
 The image shown when a link is shared is drawn during the build: one per article from its topic, title and dek, and
@@ -100,4 +112,5 @@ import Demo from "../components/Demo.tsx"; // your own interactive React compone
 - `pnpm build`: type-check and build the site and the Ladle static build
 - `pnpm check`: type-check every package
 - `pnpm tokens`: rewrite `tokens.css` from the saved choices, after changing the generator in `packages/wizard/src/tokens.ts`
+- `pnpm cards`: fetch the German card data for the Yu-Gi-Oh! decks
 - `pnpm fonts`: download, subset and self-host the fonts chosen in the wizard

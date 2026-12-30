@@ -9,6 +9,7 @@
     "ladle": "pnpm --filter @site/ui ladle",
     "build": "pnpm -r --filter=!@site/wizard build",
     "check": "pnpm -r check",
+    "cards": "pnpm --filter @site/web cards",
     "tokens": "pnpm --filter @site/wizard tokens",
     "fonts": "pnpm --filter @site/wizard fonts"
   },

@@ -27,7 +27,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: "always",
-  integrations: [react(), mdx(), sitemap()],
+  // Decklists are unlisted: reachable only by their address
+  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes("/yugioh/") })],
   markdown: {
     // Code colours come from the --astro-code-* variables in @site/tokens
     shikiConfig: {

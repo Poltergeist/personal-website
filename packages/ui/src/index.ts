@@ -12,13 +12,17 @@ export { ThemeToggle } from "./atoms/ThemeToggle.tsx";
 
 // Molecules: atoms combined with content
 export { Callout, type CalloutProps, type CalloutTone } from "./molecules/Callout.tsx";
+export { CardDetails, type CardDetailsProps } from "./molecules/CardDetails.tsx";
 export { CodeBlock, type CodeBlockProps } from "./molecules/CodeBlock.tsx";
 export { ContentsEntry, type ContentsEntryProps } from "./molecules/ContentsEntry.tsx";
+export { DeckEntry, type DeckEntryProps } from "./molecules/DeckEntry.tsx";
 export { Figure, type FigureProps } from "./molecules/Figure.tsx";
 
 // Organisms: page sections
 export { ArticleHeader, type ArticleHeaderProps } from "./organisms/ArticleHeader.tsx";
 export { ContentsList, ContentsYear, type ContentsListProps, type ContentsYearProps } from "./organisms/ContentsList.tsx";
+export { DeckHeader, type DeckHeaderProps } from "./organisms/DeckHeader.tsx";
+export { DeckSection, type DeckSectionProps } from "./organisms/DeckSection.tsx";
 export { SeriesNav, SeriesPart, type SeriesNavProps, type SeriesPartProps } from "./organisms/SeriesNav.tsx";
 export { SiteFooter, type SiteFooterProps } from "./organisms/SiteFooter.tsx";
 export { SiteHeader, type SiteHeaderProps } from "./organisms/SiteHeader.tsx";

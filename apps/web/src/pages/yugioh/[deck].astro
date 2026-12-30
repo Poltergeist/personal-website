@@ -1,0 +1,69 @@
+---
+import { render } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
+import { Callout, CardDetails, DeckEntry, DeckHeader, DeckSection } from "@site/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { countCards, getDecks, readDeck } from "../../lib/decks";
+import { mdxComponents } from "../../mdx/components";
+
+export async function getStaticPaths() {
+  return (await getDecks()).map((deck) => ({ params: { deck: deck.id }, props: { deck } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { deck } = Astro.props;
+const { title, dek, date, draft } = deck.data;
+const { Content } = await render(deck);
+const { main, extra, side } = readDeck(deck);
+
+const sections = [
+  { title: "Monster", lines: main.filter((c) => c.group === "monster") },
+  { title: "Zauber", lines: main.filter((c) => c.group === "spell") },
+  { title: "Fallen", lines: main.filter((c) => c.group === "trap") },
+  { title: "Extra Deck", lines: extra },
+  { title: "Side Deck", lines: side },
+].filter((s) => s.lines.length > 0);
+
+const sizes = [
+  `Main Deck ${countCards(main)}`,
+  extra.length > 0 && `Extra Deck ${countCards(extra)}`,
+  side.length > 0 && `Side Deck ${countCards(side)}`,
+].filter(Boolean);
+---
+
+<BaseLayout title={title} description={dek} lang="de" unlisted>
+  <article class="mx-auto max-w-measure">
+    <DeckHeader title={title} dek={dek} date={date}>{sizes.join(" · ")}</DeckHeader>
+    {
+      draft && (
+        <div class="mt-8">
+          <Callout tone="warning" title="Entwurf">
+            <p>Nur in der Entwicklung sichtbar. Der Build lässt dieses Deck aus.</p>
+          </Callout>
+        </div>
+      )
+    }
+    {
+      deck.body?.trim() && (
+        <div class="prose-article mt-10">
+          <Content components={mdxComponents} />
+        </div>
+      )
+    }
+    <div class="mt-10 flex flex-col gap-10">
+      {
+        sections.map((section) => (
+          <DeckSection title={section.title} count={countCards(section.lines)}>
+            {section.lines.map((card) => (
+              <DeckEntry count={card.count} name={card.name} label={card.label} thumbnail={card.image.src}>
+                <CardDetails name={card.name} image={card.image.src} facts={card.facts}>
+                  {card.text}
+                </CardDetails>
+              </DeckEntry>
+            ))}
+          </DeckSection>
+        ))
+      }
+    </div>
+  </article>
+</BaseLayout>

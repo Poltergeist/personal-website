@@ -8,6 +8,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "cards": "node scripts/fetch-cards.mjs",
     "astro": "astro"
   },
   "dependencies": {
