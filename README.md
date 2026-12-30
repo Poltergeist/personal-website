@@ -16,6 +16,17 @@ pnpm monorepo for my personal site and blog.
 - Drafts show up in `pnpm dev` and are left out of the build, the RSS feed and the sitemap.
 - Components from `@site/ui` can be imported in MDX: `import { Callout } from "@site/ui";`
 
+### About and other pages
+
+Standalone pages are MDX files in `apps/web/src/content/pages/`: `about.mdx` → `/about/`. Frontmatter: `title`, `description`
+and `draft`. Published pages appear in the site menu; drafts and their menu links only show in `pnpm dev`.
+
+### Preview images
+
+The image shown when a link is shared is drawn during the build: one per article from its topic, title and dek, and
+`og/site.png` for every other page. Colours come from the tokens. The fonts are separate static copies, so after changing
+fonts in the wizard, change them in `apps/web/src/lib/preview-image.tsx` too.
+
 ### Article devices
 
 | Device | How to write it |
@@ -77,10 +88,11 @@ Design rules live in `DESIGN.md`; component rules in `packages/ui/README.md`
 
 ```astro
 ---
-import { Callout, ThemeToggle } from "@site/ui";
+import { Callout } from "@site/ui";
+import Demo from "../components/Demo.tsx"; // your own interactive React component
 ---
 <Callout tone="warning">Static HTML, no JavaScript.</Callout>
-<ThemeToggle client:load />  <!-- interactive island -->
+<Demo client:visible />  <!-- interactive island -->
 ```
 
 ## Scripts

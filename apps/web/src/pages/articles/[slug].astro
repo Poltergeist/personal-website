@@ -15,7 +15,7 @@ const { Content } = await render(article);
 const { title, dek, topic, date, draft } = article.data;
 ---
 
-<BaseLayout title={title} description={dek} type="article">
+<BaseLayout title={title} description={dek} type="article" image={article.id}>
   <article class="mx-auto max-w-measure">
     <ArticleHeader topic={topic} title={title} dek={dek} date={date} readingTime={readingTime(article)} />
     {

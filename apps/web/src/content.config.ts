@@ -19,4 +19,15 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+// Standalone pages: about.mdx → /about
+const pages = defineCollection({
+  loader: glob({ pattern: "*.mdx", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Drafts, and their menu links, are left out of the build. */
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articles, pages };

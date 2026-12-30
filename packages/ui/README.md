@@ -81,20 +81,23 @@ When you see one, split the component into smaller parts and compose them.
 
 ```astro
 ---
-import { Callout, ThemeToggle } from "@site/ui";
+import { Callout } from "@site/ui";
 ---
 <Callout tone="warning"><p>Static HTML, no JavaScript.</p></Callout>
-<ThemeToggle client:load />   <!-- only interactive components need a client:* directive -->
 ```
 
-`CodeBlock` is static, but its copy button needs a script. Call it once on any page that shows code blocks:
+No component here needs a `client:*` directive. `ThemeToggle` and the copy button in `CodeBlock` are static markup plus a small
+script, so pages do not load React for them. Call each script once per page:
 
 ```astro
 <script>
-  import { setupCopyButtons } from "@site/ui";
-  setupCopyButtons();
+  import { setupCopyButtons, setupThemeToggle } from "@site/ui";
+  setupThemeToggle(); // already in BaseLayout.astro
+  setupCopyButtons(); // on pages that show code blocks
 </script>
 ```
+
+Use a React island (`client:visible`) for things with real state, such as an interactive demo in an article.
 
 In articles you never write `<CodeBlock>` yourself: `apps/web/src/mdx/components.tsx` renders every Markdown code fence with it.
 

@@ -8,7 +8,7 @@ export { PullQuote, type PullQuoteProps } from "./atoms/PullQuote.tsx";
 export { Sidenote, type SidenoteProps } from "./atoms/Sidenote.tsx";
 export { SmallCaps, type SmallCapsProps } from "./atoms/SmallCaps.tsx";
 export { Tag, type TagProps } from "./atoms/Tag.tsx";
-export { ThemeToggle, type ThemeChoice } from "./atoms/ThemeToggle.tsx";
+export { ThemeToggle } from "./atoms/ThemeToggle.tsx";
 
 // Molecules: atoms combined with content
 export { Callout, type CalloutProps, type CalloutTone } from "./molecules/Callout.tsx";
@@ -25,3 +25,4 @@ export { SiteHeader, type SiteHeaderProps } from "./organisms/SiteHeader.tsx";
 
 // Browser behaviour for static components
 export { setupCopyButtons } from "./setupCopyButtons.ts";
+export { setupThemeToggle } from "./setupThemeToggle.ts";

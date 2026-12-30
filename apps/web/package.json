@@ -25,9 +25,13 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@fontsource/literata": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@shikijs/transformers": "^4.8.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "satori": "^0.67.2",
     "typescript": "^5.9.3"
   }
 }

@@ -2,6 +2,8 @@
 import "@site/tokens/fonts.css";
 import "../styles/global.css";
 import { NavLink, SiteFooter, SiteHeader, ThemeToggle } from "@site/ui";
+import { preloadFonts } from "../lib/fonts";
+import { getPages } from "../lib/pages";
 import { url } from "../lib/url";
 
 interface Props {
@@ -10,12 +12,16 @@ interface Props {
   description: string;
   /** "article" for article pages, for link previews. */
   type?: "website" | "article";
+  /** Name of the preview image in /og; the general one by default. */
+  image?: string;
 }
 
-const { title, description, type = "website" } = Astro.props;
+const { title, description, type = "website", image = "site" } = Astro.props;
 const fullTitle = title ? `${title} · Sp3c1` : "Sp3c1";
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const isHome = Astro.url.pathname.replace(/\/+$/, "") === url().replace(/\/+$/, "");
+const previewImage = new URL(url(`og/${image}.png`), Astro.site);
+const pages = await getPages();
+const isCurrent = (path: string) => Astro.url.pathname.replace(/\/+$/, "") === url(path).replace(/\/+$/, "");
 ---
 
 <!doctype html>
@@ -25,6 +31,7 @@ const isHome = Astro.url.pathname.replace(/\/+$/, "") === url().replace(/\/+$/, 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Sp3c1" href={url("rss.xml")} />
@@ -34,6 +41,11 @@ const isHome = Astro.url.pathname.replace(/\/+$/, "") === url().replace(/\/+$/, 
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Sp3c1" />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? "Sp3c1"} />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Apply a saved theme before first paint (no flash). Pairs with <ThemeToggle>. -->
     <script is:inline>
       try {
@@ -44,9 +56,10 @@ const isHome = Astro.url.pathname.replace(/\/+$/, "") === url().replace(/\/+$/, 
   </head>
   <body class="flex min-h-dvh flex-col">
     <SiteHeader homeHref={url()}>
-      <NavLink href={url()} current={isHome}>Contents</NavLink>
+      <NavLink href={url()} current={isCurrent("")}>Contents</NavLink>
+      {pages.map((p) => <NavLink href={url(`${p.id}/`)} current={isCurrent(p.id)}>{p.data.title}</NavLink>)}
       <NavLink href={url("rss.xml")}>RSS</NavLink>
-      <ThemeToggle client:load />
+      <ThemeToggle />
     </SiteHeader>
     <main class="w-full flex-1 px-5 py-12 sm:py-16">
       <slot />
@@ -55,5 +68,9 @@ const isHome = Astro.url.pathname.replace(/\/+$/, "") === url().replace(/\/+$/, 
       <span>© {new Date().getFullYear()} Sp3c1</span>
       <NavLink href={url("rss.xml")}>RSS</NavLink>
     </SiteFooter>
+    <script>
+      import { setupThemeToggle } from "@site/ui";
+      setupThemeToggle();
+    </script>
   </body>
 </html>

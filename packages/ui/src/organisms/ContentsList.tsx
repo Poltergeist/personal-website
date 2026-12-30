@@ -6,13 +6,13 @@ export interface ContentsListProps {
   children: ReactNode;
 }
 
-/** The contents page: every article, grouped by year, like a book's table of contents. */
+/** The contents page, with its title as the page heading: every article, grouped by year, like a book's table of contents. */
 export function ContentsList({ children }: ContentsListProps) {
   return (
     <nav aria-labelledby="contents-title">
-      <h2 id="contents-title" className="text-3xl">
+      <h1 id="contents-title" className="text-3xl">
         Contents
-      </h2>
+      </h1>
       <div className="mt-8 flex flex-col gap-10">{children}</div>
     </nav>
   );
@@ -28,9 +28,9 @@ export interface ContentsYearProps {
 export function ContentsYear({ year, children }: ContentsYearProps) {
   return (
     <section aria-label={String(year)}>
-      <h3 className="border-b border-line pb-1">
+      <h2 className="border-b border-line pb-1">
         <SmallCaps>{year}</SmallCaps>
-      </h3>
+      </h2>
       <ol className="mt-1">{children}</ol>
     </section>
   );
