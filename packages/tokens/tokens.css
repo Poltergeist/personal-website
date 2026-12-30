@@ -300,8 +300,8 @@
     border-radius: var(--radius-xs);
     padding: 0.1em 0.3em;
   }
-  /* Code blocks keep these styles even with a class: Shiki adds class="astro-code". */
-  & pre {
+  /* Fallback for code blocks not rendered by <CodeBlock>. Shiki adds class="astro-code". */
+  & pre:not([class]), & pre.astro-code {
     background: var(--surface);
     border: 2px solid var(--line);
     border-radius: var(--radius-md);
@@ -312,7 +312,39 @@
   & ul:not([class]) { list-style: disc; padding-left: 1.25em; }
   & ol:not([class]) { list-style: decimal; padding-left: 1.25em; }
   & li:not([class]) + li:not([class]) { margin-top: 0.35em; }
-  & hr:not([class]) { border: 0; border-top: 2px solid var(--line); margin-block: 2.5em; }
+  /* Section break: three spaced stars. */
+  & hr:not([class]) {
+    border: 0;
+    height: auto;
+    overflow: visible;
+    margin-block: 2em;
+    text-align: center;
+    color: var(--muted);
+  }
+  & hr:not([class])::before { content: "*\2003*\2003*"; }
+  & hr:not([class]) + * { margin-top: 0; }
+  /* Opening paragraph: first line in small caps, drop cap sunk three lines. */
+  & > p:first-child:not([class])::first-line { font-variant-caps: small-caps; letter-spacing: 0.03em; }
+  @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    & > p:first-child:not([class])::first-letter {
+      -webkit-initial-letter: 3;
+      initial-letter: 3;
+      margin-right: 0.4em;
+      font-family: var(--font-heading);
+      font-variant-caps: normal;
+    }
+  }
+  /* Tables scroll sideways on small screens instead of widening the page. */
+  & table:not([class]) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  & th:not([class]), & td:not([class]) { padding: 0.5em 1.5em 0.5em 0; text-align: left; vertical-align: top; }
+  & th:not([class]) { font-family: var(--font-ui); font-weight: 600; border-bottom: 2px solid var(--ink); }
+  & td:not([class]) { border-bottom: 1px solid var(--line); }
   & figcaption:not([class]) { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--muted); margin-top: 0.5em; }
   & img:not([class]) { border-radius: var(--radius-md); }
   & mark:not([class]) {
@@ -352,4 +384,29 @@
   font-variant-caps: all-small-caps;
   font-variant-numeric: oldstyle-nums;
   letter-spacing: 0.06em;
+}
+
+/*
+ * Lines of a highlighted code block (Shiki's .line spans), used by <CodeBlock>:
+ * numbers in the gutter, tinted highlighted, added and removed lines.
+ */
+@utility code-lines {
+  counter-reset: line;
+
+  & code { display: block; width: max-content; min-width: 100%; }
+  & .line { display: inline-block; width: 100%; padding-right: 1.25em; counter-increment: line; }
+  & .line::before {
+    content: counter(line);
+    display: inline-block;
+    width: 2.5em;
+    margin-right: 1.25em;
+    text-align: right;
+    color: var(--muted);
+    user-select: none;
+  }
+  & .line.highlighted { background: var(--info-soft); }
+  & .line.diff.add { background: var(--success-soft); }
+  & .line.diff.remove { background: var(--danger-soft); }
+  & .line.diff.add::before { content: "+"; color: var(--success); }
+  & .line.diff.remove::before { content: "-"; color: var(--danger); }
 }
