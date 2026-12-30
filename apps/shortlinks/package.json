@@ -7,8 +7,8 @@
   "scripts": {
     "build": "cdk synth --quiet --no-notices",
     "check": "tsc -p . && node --test test/*.test.ts",
-    "diff": "cdk diff --no-notices",
-    "deploy": "cdk deploy --no-notices"
+    "diff": "cdk diff --all --no-notices",
+    "deploy": "cdk deploy --all --no-notices"
   },
   "dependencies": {
     "@site/links": "workspace:*",

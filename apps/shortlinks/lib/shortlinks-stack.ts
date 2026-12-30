@@ -1,5 +1,5 @@
 import { CfnOutput, Stack, type StackProps } from "aws-cdk-lib";
-import * as acm from "aws-cdk-lib/aws-certificatemanager";
+import type * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
 import * as origins from "aws-cdk-lib/aws-cloudfront-origins";
 import { fallback, host, shortLinks } from "@site/links";
@@ -9,17 +9,17 @@ import { functionCode } from "./function-code.ts";
 /**
  * go.sp3c1.com: a CloudFront distribution whose viewer-request function answers every
  * request with a redirect, so the origin is never contacted.
- * DNS for sp3c1.com is not in Route 53: the certificate's validation record and the
- * go CNAME are added by hand (see README).
+ * The certificate comes from CertificateStack in us-east-1. DNS for sp3c1.com is not in
+ * Route 53: the go CNAME is added by hand (see README).
  */
-export class ShortlinksStack extends Stack {
-  constructor(scope: Construct, id: string, props?: StackProps) {
-    super(scope, id, props);
+export interface ShortlinksStackProps extends StackProps {
+  certificate: acm.ICertificate;
+}
 
-    const certificate = new acm.Certificate(this, "Certificate", {
-      domainName: host,
-      validation: acm.CertificateValidation.fromDns(),
-    });
+export class ShortlinksStack extends Stack {
+  constructor(scope: Construct, id: string, props: ShortlinksStackProps) {
+    super(scope, id, props);
+    const { certificate } = props;
 
     const redirect = new cloudfront.Function(this, "Redirect", {
       runtime: cloudfront.FunctionRuntime.JS_2_0,

@@ -37,5 +37,5 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_SHORTLINKS_ROLE_ARN }}
-          aws-region: us-east-1
+          aws-region: eu-central-1
       - run: pnpm --filter @site/shortlinks run deploy --require-approval never

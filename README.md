@@ -85,15 +85,20 @@ A CloudFront Function answers every request; the list is baked into its code, so
 
 ### First setup (once)
 
-DNS for sp3c1.com is not in Route 53, so two records are added by hand.
+Two stacks: `ShortlinksCertificate` in us-east-1 (CloudFront only takes certificates from there) and `Shortlinks`
+in eu-central-1 (function and distribution). The certificate reaches the second stack through a CDK cross-region
+reference: a small Lambda and SSM parameters, within the free tier. DNS for sp3c1.com is not in Route 53, so two
+records are added by hand.
 
-1. With AWS credentials for the target account: `cd apps/shortlinks && pnpm exec cdk bootstrap aws://<account>/us-east-1`.
-2. `pnpm --filter @site/shortlinks run deploy`. It waits on the certificate: open ACM (us-east-1), copy the
-   validation CNAME for go.sp3c1.com and add it at the DNS provider. The deploy continues once ACM has seen it.
+1. With AWS credentials for the target account, bootstrap both regions:
+   `cd apps/shortlinks && pnpm exec cdk bootstrap aws://<account>/us-east-1 aws://<account>/eu-central-1`.
+2. `pnpm --filter @site/shortlinks run deploy` (deploys both stacks). It waits on the certificate: open ACM
+   (us-east-1), copy the validation CNAME for go.sp3c1.com and add it at the DNS provider. The deploy continues
+   once ACM has seen it.
 3. Add a CNAME `go` → the `CnameTarget` the deploy prints (`dxxxx.cloudfront.net`).
 4. For deploys from GitHub: create an IAM OIDC provider for `token.actions.githubusercontent.com` and a role that
-   trusts `repo:Poltergeist/personal-website:ref:refs/heads/main` and may assume the `cdk-*` bootstrap roles.
-   Put its ARN in the repository variable `AWS_SHORTLINKS_ROLE_ARN`. Without it the workflow is skipped.
+   trusts `repo:Poltergeist/personal-website:ref:refs/heads/main` and may assume the `cdk-*` bootstrap roles in
+   both regions. Put its ARN in the repository variable `AWS_SHORTLINKS_ROLE_ARN`. Without it the workflow is skipped.
 
 Leave both DNS records in place: ACM uses the validation record to renew the certificate.
 
