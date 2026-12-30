@@ -1,6 +1,6 @@
 # Checks every push and pull request; deploys main to GitHub Pages.
-# The site address comes from the Pages settings: https://<user>.github.io/<repo>/ now,
-# the custom domain (sp3c1.com) once it is set there. No code change needed to switch.
+# The site address comes from the Pages settings (custom domain www.sp3c1.com).
+# Changing the domain there needs no code change, only a new deploy.
 name: Build and deploy
 
 on:

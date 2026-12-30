@@ -6,9 +6,9 @@ import { transformerMetaHighlight, transformerNotationDiff, transformerNotationH
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
-// The deploy workflow sets these from GitHub Pages (e.g. https://poltergeist.github.io + /personal-website).
-// Locally, and once sp3c1.com is the Pages domain, the site lives at the root.
-const site = process.env.SITE_URL || "https://sp3c1.com";
+// The deploy workflow sets these from the GitHub Pages settings (https://www.sp3c1.com, base "/").
+// Locally the site lives at the root as well.
+const site = process.env.SITE_URL || "https://www.sp3c1.com";
 const base = process.env.BASE_PATH || "/";
 
 /**
