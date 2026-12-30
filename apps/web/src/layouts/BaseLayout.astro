@@ -1,13 +1,21 @@
 ---
 import "@site/tokens/fonts.css";
 import "../styles/global.css";
+import { NavLink, SiteFooter, SiteHeader, ThemeToggle } from "@site/ui";
+import { url } from "../lib/url";
 
 interface Props {
-  title: string;
-  description?: string;
+  /** Page title without the site name; leave out on the home page. */
+  title?: string;
+  description: string;
+  /** "article" for article pages, for link previews. */
+  type?: "website" | "article";
 }
 
-const { title, description } = Astro.props;
+const { title, description, type = "website" } = Astro.props;
+const fullTitle = title ? `${title} · Sp3c1` : "Sp3c1";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname.replace(/\/+$/, "") === url().replace(/\/+$/, "");
 ---
 
 <!doctype html>
@@ -15,8 +23,17 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Sp3c1" href={url("rss.xml")} />
+    <link rel="sitemap" href={url("sitemap-index.xml")} />
+    <meta property="og:title" content={title ?? "Sp3c1"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Sp3c1" />
     <!-- Apply a saved theme before first paint (no flash). Pairs with <ThemeToggle>. -->
     <script is:inline>
       try {
@@ -25,7 +42,18 @@ const { title, description } = Astro.props;
       } catch {}
     </script>
   </head>
-  <body class="min-h-dvh">
-    <slot />
+  <body class="flex min-h-dvh flex-col">
+    <SiteHeader homeHref={url()}>
+      <NavLink href={url()} current={isHome}>Contents</NavLink>
+      <NavLink href={url("rss.xml")}>RSS</NavLink>
+      <ThemeToggle client:load />
+    </SiteHeader>
+    <main class="w-full flex-1 px-5 py-12 sm:py-16">
+      <slot />
+    </main>
+    <SiteFooter>
+      <span>© {new Date().getFullYear()} Sp3c1</span>
+      <NavLink href={url("rss.xml")}>RSS</NavLink>
+    </SiteFooter>
   </body>
 </html>

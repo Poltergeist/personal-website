@@ -9,6 +9,23 @@ pnpm monorepo for my personal site and blog.
 | `packages/tokens` (`@site/tokens`) | `tokens.css` + `tokens.json`, written by the wizard | none |
 | `packages/ui` (`@site/ui`) | React component library, Ladle workbench | `pnpm ladle` |
 
+## Writing
+
+- Articles are MDX files in `apps/web/src/content/articles/`. The file name is the URL: `my-post.mdx` → `/articles/my-post/`.
+- Frontmatter: `title`, `dek` (one-sentence subtitle), `topic`, `date` (`2026-12-30`), and `draft: true` while writing.
+- Drafts show up in `pnpm dev` and are left out of the build, the RSS feed and the sitemap.
+- Components from `@site/ui` can be imported in MDX: `import { Callout } from "@site/ui";`
+
+## Deploying
+
+Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`); pull requests only run the checks.
+The site lives at https://poltergeist.github.io/personal-website/ for now. The workflow reads the address from the
+Pages settings, so internal links must go through `url()` from `apps/web/src/lib/url.ts` (and links inside articles
+should be relative, like `../other-post/`).
+
+To switch to sp3c1.com: add the DNS records for GitHub Pages, then enter the domain under Settings → Pages → Custom domain.
+The next deploy builds for the root of the domain.
+
 ## Changing the design
 
 1. `pnpm wizard` opens the wizard with the current saved tokens.

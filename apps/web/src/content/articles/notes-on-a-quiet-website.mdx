@@ -1,0 +1,46 @@
+---
+title: Notes on a quiet website
+dek: Most personal sites try to impress. I wanted one that reads like a book.
+topic: Design
+date: 2026-12-30
+draft: true
+---
+
+import { Callout } from "@site/ui";
+
+{/* Placeholder article: it exercises every element the article styles cover. Rewrite or delete it before publishing. */}
+
+The usual advice for a personal website is that it should work like a shop window. Put your best work at the top, add a portrait and a short pitch, and make sure a visitor knows within five seconds what you do. The advice is not wrong. A portfolio has a job to do, and that job is to be noticed.
+
+But a site where I write is not a portfolio. What I want from it is closer to what I want from a good paperback: that it gets out of the way and lets me read.
+
+## What the advice gets right
+
+Speed matters. So does a clear structure. A reader who cannot tell where an article begins, or how long it is, leaves. That is why every article here opens with a topic, a title, one sentence about what it argues, and a dateline with the reading time.
+
+> A page should tell you what it is before it asks you to read it.
+
+## Where I disagree
+
+Most of what makes a site feel *designed* is decoration: gradients, cards, icons next to every heading. None of it helps reading. Books solved hierarchy centuries ago with size, italics, small caps and a few rules, and that is all this site uses.
+
+- Headings in a display serif
+- Body text in a book face with real small caps
+- Labels and navigation in a quiet sans
+
+The code is just as plain. A theme toggle is the only script on most pages:
+
+```ts
+const saved = localStorage.getItem("theme");
+if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+```
+
+<Callout tone="info">
+  <p>The site is static. Interactive parts load only where an article needs them.</p>
+</Callout>
+
+---
+
+## So what
+
+If the site works, you will not notice the design at all. You will notice that you read to the end. Everything else I write is listed on [the contents page](../../).

@@ -1,0 +1,33 @@
+---
+import { render } from "astro:content";
+import { ArticleHeader, Callout } from "@site/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getArticles, readingTime, type Article } from "../../lib/articles";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props as { article: Article };
+const { Content } = await render(article);
+const { title, dek, topic, date, draft } = article.data;
+---
+
+<BaseLayout title={title} description={dek} type="article">
+  <article class="mx-auto max-w-measure">
+    <ArticleHeader topic={topic} title={title} dek={dek} date={date} readingTime={readingTime(article)} />
+    {
+      draft && (
+        <div class="mt-8">
+          <Callout tone="warning" title="Draft">
+            <p>Only visible in development. The build leaves this article out.</p>
+          </Callout>
+        </div>
+      )
+    }
+    <div class="prose-article mt-10">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

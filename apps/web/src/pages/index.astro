@@ -1,37 +1,39 @@
 ---
-import { ArticleCard, Button, Callout, Tag, ThemeToggle } from "@site/ui";
+import { ContentsEntry, ContentsList, ContentsYear } from "@site/ui";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { articleUrl, byYear, getArticles, readingTime } from "../lib/articles";
+
+const years = byYear(await getArticles());
 ---
 
-<BaseLayout title="Home">
-  <header class="border-b border-line">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 font-ui text-sm">
-      <span class="font-heading text-lg">Field notes</span>
-      <ThemeToggle client:load />
+<BaseLayout description="Essays and notes by Sp3c1.">
+  <div class="mx-auto max-w-measure">
+    <p class="text-lg italic text-muted">
+      <!-- Placeholder: replace with one line about yourself. -->
+      Sp3c1 writes here about software, design and the things in between.
+    </p>
+    <div class="mt-12">
+      <ContentsList>
+        {
+          years.length === 0 ? (
+            <p class="text-muted">Nothing published yet.</p>
+          ) : (
+            years.map(([year, articles]) => (
+              <ContentsYear year={year}>
+                {articles.map((a) => (
+                  <ContentsEntry
+                    href={articleUrl(a)}
+                    title={a.data.title}
+                    date={a.data.date}
+                    topic={a.data.draft ? `${a.data.topic} · draft` : a.data.topic}
+                    readingTime={readingTime(a)}
+                  />
+                ))}
+              </ContentsYear>
+            ))
+          )
+        }
+      </ContentsList>
     </div>
-  </header>
-
-  <main class="mx-auto max-w-5xl px-5 py-16">
-    <article class="prose-article mx-auto">
-      <Tag>Token check</Tag>
-      <h1>Hello, tokens</h1>
-      <p>
-        This page uses <code>@site/tokens</code> and components from <code>@site/ui</code>. Run
-        <code>pnpm wizard</code> to change the tokens and <code>pnpm ladle</code> to work on components.
-      </p>
-      <Callout tone="success">Components render to static HTML unless they get a <code>client:*</code> directive.</Callout>
-      <blockquote>Static by default, interactive on purpose.</blockquote>
-      <pre><code>const greeting = "hi";</code></pre>
-      <div class="flex gap-3">
-        <Button href="#">Subscribe via RSS</Button>
-        <Button variant="secondary" href="#">All articles</Button>
-      </div>
-    </article>
-
-    <div class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <ArticleCard href="#" tag="Design" title="Choosing a type scale" description="Modular ratios and fluid sizes." meta="Dec 19, 2026 · 6 min" />
-      <ArticleCard href="#" tag="Tooling" title="Content collections" description="Typed frontmatter in practice." meta="Dec 12, 2026 · 4 min" />
-      <ArticleCard href="#" tag="Notes" title="Dark mode, no flash" description="An inline script and color-scheme." meta="Dec 5, 2026 · 3 min" />
-    </div>
-  </main>
+  </div>
 </BaseLayout>
