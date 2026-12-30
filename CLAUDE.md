@@ -22,9 +22,33 @@ Personal website and blog of Sp3c1. pnpm monorepo; see `README.md` for the layou
 ## Styling
 
 - Only token-based Tailwind utilities. No arbitrary values (`text-[17px]`, `bg-[#fff]`).
-- Never edit `packages/tokens/*` by hand. Change tokens with `pnpm wizard`, then run `pnpm fonts` if fonts changed.
+- Never edit `packages/tokens/*` by hand. Change token values with `pnpm wizard`, then run `pnpm fonts` if fonts changed.
+- Styles for plain Markdown elements, and utilities Tailwind lacks (`small-caps`, `code-lines`), come from the generator in `packages/wizard/src/tokens.ts`. After changing it, run `pnpm tokens` and check that the diff of `tokens.css` shows only what you meant.
+
+## Site
+
+- Build internal links with `url()` from `apps/web/src/lib/url.ts`; inside articles use relative links. The site currently lives under `/personal-website/`, so a link starting with `/` breaks.
+- Prefer static markup plus a small script (`setupThemeToggle`, `setupCopyButtons`) for simple behaviour. Use a React island only for real interactivity, so ordinary pages load no React.
+- Articles and pages with `draft: true` are missing from the build. To test an article page as published, build with the draft flag off, then put it back.
+- Placeholder content stays `draft: true`. The owner decides when something is published.
+
+## Working in this repo
+
+- Pushing to `main` deploys to the live site. Work on a branch; commit or push only when asked.
+- The repository is public: no private details in files, commit messages or drafts.
+- Commits are signed through 1Password. If signing fails, ask the owner to unlock it; do not turn signing off on your own.
+- Prototypes and experiments are disposable: keep them out of git.
+- When a change affects how something is used, update the matching doc in the same change: `README.md` (writing, deploying, scripts), `DESIGN.md` (look), `packages/ui/README.md` (components).
 
 ## Checks
 
 - `pnpm check` (types) and `pnpm build` (site and Ladle) must pass.
 - Check UI in light and dark mode and at 375px width.
+
+## Open work
+
+Remove items when they are done.
+
+- Owner's text: the home page intro line (`apps/web/src/pages/index.astro`, similar text in `apps/web/src/pages/og/[slug].png.ts`), the About page, and a first real article. The current article is a placeholder.
+- Custom domain sp3c1.com: DNS records, then Settings → Pages, then a new deploy. Steps are in `README.md`.
+- Later, not now: a listing page per topic (`/topics/…`).

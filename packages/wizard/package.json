@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --port 5174 --open",
     "check": "tsc -p .",
+    "tokens": "node scripts/regenerate.mjs",
     "fonts": "sh scripts/with-venv.sh scripts/build-fonts.py",
     "font-features": "sh scripts/with-venv.sh scripts/gen-font-features.py"
   },

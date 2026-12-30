@@ -99,4 +99,5 @@ import Demo from "../components/Demo.tsx"; // your own interactive React compone
 
 - `pnpm build`: type-check and build the site and the Ladle static build
 - `pnpm check`: type-check every package
+- `pnpm tokens`: rewrite `tokens.css` from the saved choices, after changing the generator in `packages/wizard/src/tokens.ts`
 - `pnpm fonts`: download, subset and self-host the fonts chosen in the wizard
