@@ -91,11 +91,16 @@ script, so pages do not load React for them. Call each script once per page:
 
 ```astro
 <script>
-  import { setupCopyButtons, setupThemeToggle } from "@site/ui";
+  import { setupCopyButtons, setupPrintDetails, setupThemeToggle } from "@site/ui";
   setupThemeToggle(); // already in BaseLayout.astro
+  setupPrintDetails(); // already in BaseLayout.astro: opens every <details> while printing
   setupCopyButtons(); // on pages that show code blocks
 </script>
 ```
+
+**Print.** A component that looks different on paper says so with `print:` utilities inside itself, never through a prop.
+Interactive bits (navigation, toggles, copy buttons, open/close markers) get `print:hidden`. `DeckEntry` prints open, with
+`CardDetails` showing only the facts and card text.
 
 Use a React island (`client:visible`) for things with real state, such as an interactive demo in an article.
 

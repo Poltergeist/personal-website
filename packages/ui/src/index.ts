@@ -29,4 +29,5 @@ export { SiteHeader, type SiteHeaderProps } from "./organisms/SiteHeader.tsx";
 
 // Browser behaviour for static components
 export { setupCopyButtons } from "./setupCopyButtons.ts";
+export { setupPrintDetails } from "./setupPrintDetails.ts";
 export { setupThemeToggle } from "./setupThemeToggle.ts";

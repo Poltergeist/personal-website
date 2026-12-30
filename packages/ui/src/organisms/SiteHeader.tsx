@@ -15,7 +15,7 @@ export function SiteHeader({ homeHref, children }: SiteHeaderProps) {
         <a href={homeHref} className="font-heading text-xl text-ink no-underline">
           Sp3c1
         </a>
-        <nav aria-label="Site" className="flex items-center gap-5">
+        <nav aria-label="Site" className="flex items-center gap-5 print:hidden">
           {children}
         </nav>
       </div>

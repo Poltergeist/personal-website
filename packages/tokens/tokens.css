@@ -214,6 +214,45 @@
   }
 }
 
+/*
+ * Print in the light colours whatever the theme; both selectors outrank the dark ones above.
+ * The sheet itself is the paper, so the page background is plain white, not the tinted screen paper.
+ */
+@media print {
+  :root[data-theme], :root:not([data-theme]) {
+    color-scheme: light;
+    --paper: oklch(98.5% 0.002 10);
+    --surface: oklch(96.7% 0.003 10);
+    --ink: oklch(20.5% 0.007 10);
+    --muted: oklch(43.9% 0.01 10);
+    --line: oklch(92.2% 0.006 10);
+    --primary: oklch(55.5% 0.14 360);
+    --primary-fg: oklch(100% 0 0);
+    --primary-soft: oklch(94% 0.033 360);
+    --info: oklch(49% 0.123 245);
+    --info-soft: oklch(94% 0.031 245);
+    --success: oklch(49% 0.129 150);
+    --success-soft: oklch(94% 0.045 150);
+    --warning: oklch(49% 0.103 75);
+    --warning-soft: oklch(94% 0.045 75);
+    --danger: oklch(49% 0.129 25);
+    --danger-soft: oklch(94% 0.03 25);
+    --highlight: oklch(89% 0.077 75);
+    --astro-code-foreground: oklch(20.5% 0.007 10);
+    --astro-code-background: oklch(96.7% 0.003 10);
+    --astro-code-token-keyword: oklch(49% 0.129 360);
+    --astro-code-token-string: oklch(49% 0.129 150);
+    --astro-code-token-string-expression: oklch(49% 0.129 150);
+    --astro-code-token-function: oklch(49% 0.123 245);
+    --astro-code-token-constant: oklch(49% 0.103 75);
+    --astro-code-token-parameter: oklch(49% 0.129 25);
+    --astro-code-token-comment: oklch(43.9% 0.01 10);
+    --astro-code-token-punctuation: oklch(43.9% 0.01 10);
+    --astro-code-token-link: oklch(49% 0.123 245);
+    --paper: oklch(100% 0 0);
+  }
+}
+
 @layer base {
   html {
     background-color: var(--paper);
@@ -255,6 +294,13 @@
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+
+  /* On paper the 20px base reads too large: scale the whole rem-based type down to about 11pt. */
+  @media print {
+    html { font-size: 75%; }
+  }
+
+  @page { margin: 15mm 18mm; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

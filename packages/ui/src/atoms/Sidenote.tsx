@@ -10,6 +10,7 @@ export interface SidenoteProps {
 /**
  * A numbered note. On wide screens it sits in the right margin next to its line;
  * on small screens the number is a control that opens the note in place. No JavaScript.
+ * In print every note shows in place.
  */
 export function Sidenote({ n, children }: SidenoteProps) {
   const id = `sidenote-${n}`;
@@ -24,7 +25,7 @@ export function Sidenote({ n, children }: SidenoteProps) {
       </label>
       <span
         role="note"
-        className="my-3 hidden border-l-2 border-line pl-4 font-ui text-sm text-muted peer-checked:block xl:float-right xl:clear-right xl:my-0 xl:-mr-60 xl:block xl:w-52 xl:border-0 xl:pl-0"
+        className="my-3 hidden border-l-2 border-line pl-4 font-ui text-sm text-muted peer-checked:block xl:float-right xl:clear-right xl:my-0 xl:-mr-60 xl:block xl:w-52 xl:border-0 xl:pl-0 print:block"
       >
         <span className="text-primary">{n}</span> {children}
       </span>

@@ -19,12 +19,12 @@ export function CodeBlock({ label, children }: CodeBlockProps) {
         <button
           type="button"
           data-copy
-          className="cursor-pointer transition hover:text-ink focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100"
+          className="cursor-pointer transition hover:text-ink focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 print:hidden"
         >
           Copy
         </button>
       </figcaption>
-      <pre tabIndex={0} className="code-lines overflow-x-auto rounded-md border-2 border-line bg-surface py-4 text-sm">
+      <pre tabIndex={0} className="code-lines overflow-x-auto rounded-md border-2 border-line bg-surface py-4 text-sm print:break-inside-avoid print:overflow-visible print:whitespace-pre-wrap">
         {children}
       </pre>
     </figure>

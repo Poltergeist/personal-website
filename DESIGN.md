@@ -65,6 +65,7 @@ Colour is used sparingly, like ink on paper. Most of the page is neutral.
 - **Mobile first:** everything must work at 375px before it gets wider.
 - **Article page:** one reading column at the measure; header and footer are quiet.
 - **Spacing:** Tailwind's 4px scale only, no arbitrary values.
+- **Print:** paper always gets the light colours and a smaller base (about 11pt). The site navigation, footer and controls stay off the page; whatever opens on click prints open, and sidenotes print below their line. A printed decklist lists every card with its facts and full text, each card kept on one page.
 - **Annotations are sidenotes:** on wide screens they sit in the right margin next to the line they refer to; on small screens they become numbered notes that expand inline when tapped. The margin version starts at 1280px (`xl`).
 - **Home page = table of contents** (like a book's contents page):
   - one short intro line about Sp3c1
