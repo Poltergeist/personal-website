@@ -27,7 +27,7 @@ Personal website and blog of Sp3c1. pnpm monorepo; see `README.md` for the layou
 
 ## Site
 
-- Build internal links with `url()` from `apps/web/src/lib/url.ts`; inside articles use relative links. The site currently lives under `/personal-website/`, so a link starting with `/` breaks.
+- Build internal links with `url()` from `apps/web/src/lib/url.ts`; inside articles use relative links. The site lives at https://www.sp3c1.com/, but links must not assume the root: a link starting with `/` breaks if the base path changes.
 - Prefer static markup plus a small script (`setupThemeToggle`, `setupCopyButtons`) for simple behaviour. Use a React island only for real interactivity, so ordinary pages load no React.
 - Articles and pages with `draft: true` are missing from the build. To test an article page as published, build with the draft flag off, then put it back.
 - Placeholder content stays `draft: true`. The owner decides when something is published.

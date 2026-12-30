@@ -61,12 +61,10 @@ How it is wired in `apps/web`: `astro.config.mjs` reads the file name, highlight
 ## Deploying
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`); pull requests only run the checks.
-The site lives at https://poltergeist.github.io/personal-website/ for now. The workflow reads the address from the
-Pages settings, so internal links must go through `url()` from `apps/web/src/lib/url.ts` (and links inside articles
-should be relative, like `../other-post/`).
-
-To switch to sp3c1.com: add the DNS records for GitHub Pages, then enter the domain under Settings → Pages → Custom domain.
-The next deploy builds for the root of the domain.
+The site lives at https://www.sp3c1.com/ (Settings → Pages → Custom domain; DNS: `www` is a CNAME to
+`poltergeist.github.io`). The workflow reads the address from the Pages settings, so internal links must go through
+`url()` from `apps/web/src/lib/url.ts` (and links inside articles should be relative, like `../other-post/`). That way
+the site keeps working if it ever moves under a path again.
 
 ## Changing the design
 
