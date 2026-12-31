@@ -1,0 +1,41 @@
+# Deploys go.sp3c1.com (apps/shortlinks) when the short links or the stack change on main.
+# Checks for pull requests run in deploy.yml (pnpm check, pnpm build synthesizes the stack).
+# Needs the repository variable AWS_SHORTLINKS_ROLE_ARN (an IAM role GitHub may assume via OIDC);
+# without it the job is skipped. Setup: README → Short links.
+name: Deploy short links
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/links/**
+      - apps/shortlinks/**
+      - .github/workflows/shortlinks.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: shortlinks
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.AWS_SHORTLINKS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @site/links --filter @site/shortlinks check
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_SHORTLINKS_ROLE_ARN }}
+          aws-region: eu-central-1
+      - run: pnpm --filter @site/shortlinks run deploy --require-approval never

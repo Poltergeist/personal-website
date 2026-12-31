@@ -8,6 +8,8 @@ pnpm monorepo for my personal site and blog.
 | `packages/wizard` (`@site/wizard`) | Design-token wizard (Vite + React) | `pnpm wizard` |
 | `packages/tokens` (`@site/tokens`) | `tokens.css` + `tokens.json`, written by the wizard | none |
 | `packages/ui` (`@site/ui`) | React component library, Ladle workbench | `pnpm ladle` |
+| `packages/links` (`@site/links`) | The short links for go.sp3c1.com | none |
+| `apps/shortlinks` (`@site/shortlinks`) | AWS CDK stack that serves go.sp3c1.com | see below |
 
 ## Writing
 
@@ -67,6 +69,38 @@ The site lives at https://www.sp3c1.com/ (Settings → Pages → Custom domain; 
 `url()` from `apps/web/src/lib/url.ts` (and links inside articles should be relative, like `../other-post/`). That way
 the site keeps working if it ever moves under a path again.
 
+## Short links
+
+`https://go.sp3c1.com/<slug>` redirects (301) to an address. The bare host and unknown slugs go to the site (302).
+A CloudFront Function answers every request; the list is baked into its code, so there is no database.
+
+- Add a link in `packages/links/src/links.ts`: `"slug": "https://…"`. Slugs use `a-z`, `0-9` and single hyphens;
+  addresses must be `https://`. `pnpm check` fails on anything else. The repository is public, so the list is too.
+- Pushing a change to `main` deploys it (`.github/workflows/shortlinks.yml`). Browsers cache a link for an hour,
+  so a changed target can take that long to show.
+- Preview locally: `pnpm --filter @site/shortlinks diff` (needs AWS credentials).
+- The function holds about 10 KB of links (a few hundred); the check says when the list is too long.
+- Cost: CloudFront's free tier covers personal traffic; expect $0 a month.
+
+### First setup (once)
+
+Two stacks: `ShortlinksCertificate` in us-east-1 (CloudFront only takes certificates from there) and `Shortlinks`
+in eu-central-1 (function and distribution). The certificate reaches the second stack through a CDK cross-region
+reference: a small Lambda and SSM parameters, within the free tier. DNS for sp3c1.com is not in Route 53, so two
+records are added by hand.
+
+1. With AWS credentials for the target account, bootstrap both regions:
+   `cd apps/shortlinks && pnpm exec cdk bootstrap aws://<account>/us-east-1 aws://<account>/eu-central-1`.
+2. `pnpm --filter @site/shortlinks run deploy` (deploys both stacks). It waits on the certificate: open ACM
+   (us-east-1), copy the validation CNAME for go.sp3c1.com and add it at the DNS provider. The deploy continues
+   once ACM has seen it.
+3. Add a CNAME `go` → the `CnameTarget` the deploy prints (`dxxxx.cloudfront.net`).
+4. For deploys from GitHub: create an IAM OIDC provider for `token.actions.githubusercontent.com` and a role that
+   trusts `repo:Poltergeist/personal-website:ref:refs/heads/main` and may assume the `cdk-*` bootstrap roles in
+   both regions. Put its ARN in the repository variable `AWS_SHORTLINKS_ROLE_ARN`. Without it the workflow is skipped.
+
+Leave both DNS records in place: ACM uses the validation record to renew the certificate.
+
 ## Changing the design
 
 1. `pnpm wizard` opens the wizard with the current saved tokens.
@@ -108,8 +142,9 @@ import Demo from "../components/Demo.tsx"; // your own interactive React compone
 
 ## Scripts
 
-- `pnpm build`: type-check and build the site and the Ladle static build
+- `pnpm build`: type-check and build the site and the Ladle static build, and synthesize the short-link stack
 - `pnpm check`: type-check every package
 - `pnpm tokens`: rewrite `tokens.css` from the saved choices, after changing the generator in `packages/wizard/src/tokens.ts`
 - `pnpm cards`: fetch the German card data for the Yu-Gi-Oh! decks
 - `pnpm fonts`: download, subset and self-host the fonts chosen in the wizard
+- `pnpm --filter @site/shortlinks diff` / `run deploy`: preview or deploy go.sp3c1.com (needs AWS credentials)
